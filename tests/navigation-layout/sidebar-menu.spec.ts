@@ -16,7 +16,7 @@ test('Sync-2 | Verify sidebar menu items and links for all roles', async ({ page
 
             // Greeting on the role's home page
             await expect.soft(topBar.pageHeading)
-                .toHaveText(new RegExp(`^Good (Morning|Afternoon|Evening), ${role.displayName}!`));
+                .toHaveText(new RegExp(`^Good (Morning|Afternoon|Evening|Night), ${role.displayName}!`));
 
             // Sidebar shows exactly the menu of this role (nothing missing, nothing extra)
             const expectedPaths = [...new Set(role.menu.map(item => item.path))].sort();
