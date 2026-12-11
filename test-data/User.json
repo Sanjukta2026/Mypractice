@@ -1,0 +1,23 @@
+
+[
+  {
+    "role": "Admin",
+    "username": "admin@nforceone.com",
+    "expectedDashboard": "Executive Dashboard"
+  },
+  {
+    "role": "User Admin",
+    "username": "useradmin@nforceone.com",
+    "expectedDashboard": "Admin Dashboard"
+  },
+  {
+    "role": "Project Manager",
+    "username": "projectmanager@nforceone.com",
+    "expectedDashboard": "Project Dashboard"
+  },
+  {
+    "role": "Employee",
+    "username": "employee@nforceone.com",
+    "expectedDashboard": "My Dashboard"
+  }
+]
