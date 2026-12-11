@@ -1,0 +1,110 @@
+{
+  "roles": [
+    {
+      "role": "Super Admin",
+      "username": "admin@nforceone.com",
+      "displayName": "System Admin",
+      "homePath": "/admin/executive-dashboard",
+      "menu": [
+        { "label": "Executive Dashboard", "path": "/admin/executive-dashboard" },
+        { "label": "Organization Masters", "path": "/admin/org-masters" },
+        { "label": "Business Rules", "path": "/admin/rules" },
+        { "label": "AI & Automation", "path": "/admin/ai" },
+        { "label": "Status Report POC", "path": "/admin/status-report-poc" },
+        { "label": "Status Reports", "path": "/admin/status-reports" },
+        { "label": "Report Excuses", "path": "/admin/status-report-excuses" },
+        { "label": "Status Report Audit", "path": "/admin/status-report-audit" },
+        { "label": "Projects & Allocation", "path": "/admin/reportee/pm/projects" },
+        { "label": "EOD Reports", "path": "/admin/reportee/pm/eod" },
+        { "label": "Project Utilization", "path": "/admin/reportee/pm/utilization" },
+        { "label": "Unallocated Resources", "path": "/admin/unallocated-resources" },
+        { "label": "Approvals", "path": "/team/approvals" },
+        { "label": "Team Overview", "path": "/my-reports/overview" },
+        { "label": "Team EOD Status", "path": "/my-reports/eod-status" },
+        { "label": "Team Utilization", "path": "/my-reports/utilization" },
+        { "label": "Reports", "path": "/my-reports/reports" },
+        { "label": "Pending Approvals", "path": "/my-reports/approvals" },
+        { "label": "Blockers", "path": "/my-reports/blockers" },
+        { "label": "EOD Inbox", "path": "/my-reports/eod-inbox" },
+        { "label": "Report Review", "path": "/report-review" }
+      ],
+      "sidebarBadgePaths": ["/my-reports/approvals"],
+      "canSearchPeople": false
+    },
+    {
+      "role": "Admin",
+      "username": "useradmin@nforceone.com",
+      "displayName": "User Admin",
+      "homePath": "/admin/dashboard",
+      "menu": [
+        { "label": "Admin Dashboard", "path": "/admin/dashboard" },
+        { "label": "User Management", "path": "/admin/users" },
+        { "label": "Projects & Allocation", "path": "/admin/projects" },
+        { "label": "Organization Masters", "path": "/admin/org-masters" },
+        { "label": "Business Rules", "path": "/admin/rules" },
+        { "label": "Roles & Access", "path": "/admin/roles" },
+        { "label": "Audit Log", "path": "/admin/audit" },
+        { "label": "Status Report POC", "path": "/admin/status-report-poc" },
+        { "label": "Status Reports", "path": "/admin/status-reports" },
+        { "label": "Report Excuses", "path": "/admin/status-report-excuses" },
+        { "label": "Status Report Audit", "path": "/admin/status-report-audit" },
+        { "label": "Daily Log", "path": "/eod/submit" },
+        { "label": "My Blockers", "path": "/blockers" },
+        { "label": "EOD Inbox", "path": "/employee/eod-inbox" },
+        { "label": "My EOD History", "path": "/eod/history" },
+        { "label": "Report Review", "path": "/report-review" }
+      ],
+      "sidebarBadgePaths": [],
+      "canSearchPeople": true
+    },
+    {
+      "role": "Project Manager",
+      "username": "projectmanager@nforceone.com",
+      "displayName": "Project Manager",
+      "homePath": "/projects/dashboard",
+      "menu": [
+        { "label": "Project Dashboard", "path": "/projects/dashboard" },
+        { "label": "Status Report POC", "path": "/projects/status-report-poc" },
+        { "label": "Projects Utilization", "path": "/projects/utilization" },
+        { "label": "Blockers", "path": "/projects/blockers" },
+        { "label": "EOD Inbox", "path": "/projects/eod-inbox" },
+        { "label": "Escalated Approvals", "path": "/projects/approvals" },
+        { "label": "Reports", "path": "/projects/reports" },
+        { "label": "Status Reports", "path": "/projects/status-reports" },
+        { "label": "Team Overview", "path": "/my-reports/overview" },
+        { "label": "Team EOD Status", "path": "/my-reports/eod-status" },
+        { "label": "Team Utilization", "path": "/my-reports/utilization" },
+        { "label": "Reports", "path": "/my-reports/reports" },
+        { "label": "Pending Approvals", "path": "/my-reports/approvals" },
+        { "label": "Blockers", "path": "/my-reports/blockers" },
+        { "label": "EOD Inbox", "path": "/my-reports/eod-inbox" },
+        { "label": "Report Review", "path": "/report-review" }
+      ],
+      "sidebarBadgePaths": ["/projects/approvals", "/report-review"],
+      "canSearchPeople": false
+    },
+    {
+      "role": "Employee",
+      "username": "employee@nforceone.com",
+      "displayName": "Employee User",
+      "homePath": "/dashboard",
+      "menu": [
+        { "label": "My Dashboard", "path": "/dashboard" },
+        { "label": "My Projects", "path": "/my-projects" },
+        { "label": "My Blockers", "path": "/blockers" },
+        { "label": "EOD Inbox", "path": "/employee/eod-inbox" },
+        { "label": "Submit EOD", "path": "/eod/submit" },
+        { "label": "My EOD History", "path": "/eod/history" },
+        { "label": "My Utilization", "path": "/utilization" }
+      ],
+      "sidebarBadgePaths": [],
+      "canSearchPeople": false
+    }
+  ],
+  "search": {
+    "pageQuery": { "text": "Business Rules", "expectedResult": "Business Rules", "expectedPath": "/admin/rules" },
+    "projectQuery": { "text": "NForce Sync", "expectedResult": "NForce Sync" },
+    "peopleQuery": { "text": "employee", "expectedEmail": "employee@nforceone.com" },
+    "noResultQuery": "zzzzqq"
+  }
+}
