@@ -1,0 +1,47 @@
+
+// Date helpers that format dates the same way the app shows them
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const twoDigits = (number: number) => String(number).padStart(2, '0');
+
+// December 2026
+export const monthYear = (date: Date) => `${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+
+// 06 Dec
+export const dayMonth = (date: Date) => `${twoDigits(date.getDate())} ${SHORT_MONTHS[date.getMonth()]}`;
+
+// 06 Dec 2026
+export const dayMonthYear = (date: Date) => `${dayMonth(date)} ${date.getFullYear()}`;
+
+// 06-12-2026
+export const dateInputFormat = (date: Date) => `${twoDigits(date.getDate())}-${twoDigits(date.getMonth() + 1)}-${date.getFullYear()}`;
+
+export const addDays = (date: Date, days: number) => {
+
+    const result = new Date(date);
+
+    result.setDate(result.getDate() + days);
+
+    return result;
+
+};
+
+export const firstDayOfMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
+
+export const firstDayOfPreviousMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth() - 1, 1);
+
+export const lastDayOfPreviousMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 0);
+
+// Weeks start on Monday
+export const mondayOfWeek = (date: Date) => addDays(date, -((date.getDay() + 6) % 7));
+
+// "13-12-2026" -> Date
+export const parseDateInput = (text: string) => {
+
+    const [day, month, year] = text.split('-').map(Number);
+
+    return new Date(year, month - 1, day);
+
+};
