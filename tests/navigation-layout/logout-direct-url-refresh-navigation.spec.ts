@@ -3,7 +3,7 @@ import { test, expect, navigationData } from '../../fixtures/navigation-fixtures
 
 const projectManager = navigationData.roles.find(role => role.role === 'Project Manager')!;
 
-test('Sync-2 | Verify logout, direct URL access, page refresh and browser back/forward', async ({ page, sidebar, topBar, signInAs }) => {
+test('Sync-2 | Verify logout, direct URL access, page refresh and browser back/forward', { tag: '@sanity' }, async ({ page, sidebar, topBar, signInAs }) => {
 
     await test.step('Not logged in: opening an app URL goes to the login page', async () => {
 

@@ -4,7 +4,7 @@ import { test, expect, navigationData } from '../../fixtures/navigation-fixtures
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 const { pageQuery, projectQuery, noResultQuery } = navigationData.search;
 
-test('Sync-2 | Verify global search finds pages and projects', async ({ page, topBar, signInAs }) => {
+test('Sync-2 | Verify global search finds pages and projects', { tag: '@sanity' }, async ({ page, topBar, signInAs }) => {
 
     await signInAs(superAdmin);
 

@@ -6,6 +6,7 @@
   "scripts": {
     "test": "playwright test --project=chromium",
     "test:chromium": "playwright test --project=chromium",
+    "test:sanity": "playwright test --grep @sanity --project=chromium",
     "test:headed": "playwright test --project=chromium --headed",
     "report": "playwright show-report"
   },
