@@ -41,14 +41,14 @@ export class ProjectsListPage {
     }
 
     // Project name and status of every row: "NForce Sync", "Active"
-    async getProjects(): Promise<{ name: string; status: string }[]> {
+    async getProjects(): Promise<{ name: string; status: string; headcount: number }[]> {
 
         const rows = await this.rows.evaluateAll(trs =>
             trs.map(tr => [...tr.querySelectorAll('td')].map(td => (td as HTMLElement).innerText.trim()))
         );
 
         // Columns: Code, Project name, Type, Client, Timeline, Team lead, Headcount, Status, Actions
-        return rows.map(cells => ({ name: normalizeText(cells[1]), status: normalizeText(cells[7]) }));
+        return rows.map(cells => ({ name: normalizeText(cells[1]), status: normalizeText(cells[7]), headcount: Number(normalizeText(cells[6])) }));
 
     }
 

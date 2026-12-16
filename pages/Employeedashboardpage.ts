@@ -16,6 +16,8 @@ export type MonthOverview = {
     upcoming: number;
 };
 
+export type RecentEntry = { day: number; month: string; status: string; hours: number };
+
 export type CalendarDay = { day: number; month: string; weekday: string; status: string };
 
 export class EmployeeDashboardPage {
@@ -135,6 +137,69 @@ export class EmployeeDashboardPage {
 
         return [...section[1].matchAll(/(.+?) (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{2}-\d{2}-\d{4})/g)]
             .map(match => ({ name: match[1].trim(), date: match[2] }));
+
+    }
+
+
+    // "TODAY'S EOD STATUS Not Submitted SUBMITTED AT Not yet Submit Now This week approved 0.0h Month avg utilization 100%"
+    async getSummary(): Promise<{ status: string; weekApproved: number; monthUtilization: string }> {
+
+        const match = (await this.mainText())
+            .match(/TODAY'S EOD STATUS (.+?) SUBMITTED AT .+? This week approved ([\d.]+)h Month avg utilization (\d+%|N\/A)/i);
+
+        if (!match) {
+            throw new Error("Today's EOD status was not found on the Employee dashboard");
+        }
+
+        return { status: match[1], weekApproved: Number(match[2]), monthUtilization: match[3] };
+
+    }
+
+    // "WEEKLY UTILIZATION Full report N/A Approved 0.0h Available 0.0h MONTHLY UTILIZATION Full report 100% Approved 24.0h Available 24.0h"
+    async getUtilization(): Promise<{
+        week: { percent: string; approved: number; available: number };
+        month: { percent: string; approved: number; available: number };
+    }> {
+
+        const match = (await this.mainText()).match(
+            /WEEKLY UTILIZATION Full report (\d+%|N\/A) Approved ([\d.]+)h Available ([\d.]+)h MONTHLY UTILIZATION Full report (\d+%|N\/A) Approved ([\d.]+)h Available ([\d.]+)h/i
+        );
+
+        if (!match) {
+            throw new Error('Weekly and monthly utilization were not found on the Employee dashboard');
+        }
+
+        return {
+            week: { percent: match[1], approved: Number(match[2]), available: Number(match[3]) },
+            month: { percent: match[4], approved: Number(match[5]), available: Number(match[6]) }
+        };
+
+    }
+
+    // "WEEKLY TREND 30 Nov 100% 7 Dec 100% 14 Dec N/A RECENT ENTRIES" -> [{ week: '30 Nov', percent: '100%' }, ...]
+    async getWeeklyTrend(): Promise<{ week: string; percent: string }[]> {
+
+        const match = (await this.mainText()).match(/WEEKLY TREND (.*?) RECENT ENTRIES/i);
+
+        if (!match) {
+            throw new Error('Weekly trend was not found on the Employee dashboard');
+        }
+
+        return [...match[1].matchAll(/(\d{1,2} [A-Za-z]{3}) (\d+%|N\/A)/g)].map(item => ({ week: item[1], percent: item[2] }));
+
+    }
+
+    // "RECENT ENTRIES View all TUE 15 Dec APPROVED N/A 0.0h THU 10 Dec PENDING 0.0h ..."
+    async getRecentEntries(): Promise<RecentEntry[]> {
+
+        const match = (await this.mainText()).match(/RECENT ENTRIES View all (.*)$/i);
+
+        if (!match) {
+            throw new Error('Recent Entries were not found on the Employee dashboard');
+        }
+
+        return [...match[1].matchAll(/(?:MON|TUE|WED|THU|FRI|SAT|SUN) (\d{1,2}) ([A-Za-z]{3}) ([A-Z]+) (?:(?:\d+%|N\/A) )?([\d.]+)h/gi)]
+            .map(item => ({ day: Number(item[1]), month: item[2], status: item[3].toUpperCase(), hours: Number(item[4]) }));
 
     }
 

@@ -105,4 +105,30 @@ export class AdminDashboardPage {
 
     }
 
+    // A number on the dashboard that is not a button, for example "New Joiners (7 days) 5"
+    async statValue(label: string): Promise<number> {
+
+        const match = (await this.mainText()).match(new RegExp(`${escapeRegExp(label)} (\\d+)`));
+
+        if (!match) {
+            throw new Error(`${label} was not found on the Admin dashboard`);
+        }
+
+        return Number(match[1]);
+
+    }
+
+    // "5% done"
+    async getEodTodayPercent(): Promise<number> {
+
+        const match = (await this.mainText()).match(/(\d+)% done/i);
+
+        if (!match) {
+            throw new Error('EOD Submitted Today percentage was not found on the Admin dashboard');
+        }
+
+        return Number(match[1]);
+
+    }
+
 }

@@ -2,7 +2,7 @@ import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures'
 
 const admin = navigationData.roles.find(role => role.role === 'Admin')!;
 
-test('Sync-4 | Verify admin dashboard user statistics match the User Management data', { tag: '@sanity' }, async ({ page, sidebar, adminDashboard, userManagement, signInAs }) => {
+test('Sync-4 | Verify admin dashboard user statistics reconcile with User Management and Organization Masters', { tag: '@sanity' }, async ({ page, sidebar, adminDashboard, userManagement, signInAs }) => {
 
     test.setTimeout(180000);
 
@@ -18,6 +18,10 @@ test('Sync-4 | Verify admin dashboard user statistics match the User Management 
         Designations: await adminDashboard.kpiValue('Designations'),
         Locations: await adminDashboard.kpiValue('Locations'),
     };
+
+    const eod = await adminDashboard.getEodToday();
+    const eodPercent = await adminDashboard.getEodTodayPercent();
+    const newJoiners = await adminDashboard.statValue('New Joiners (7 days)');
 
     await adminDashboard.selectGroup('Role');
     const roles = await adminDashboard.getBreakdownByName();
@@ -86,6 +90,19 @@ test('Sync-4 | Verify admin dashboard user statistics match the User Management 
 
     });
 
+    await test.step('EOD Submitted Today and New Joiners are consistent with the user numbers', async () => {
+
+        // Everyone who is active is expected to submit, and each of them has either submitted or is pending
+        expect(eod.expected).toBe(active);
+        expect(eod.submitted + eod.pending).toBe(eod.expected);
+        expect(eodPercent).toBe(Math.round((eod.submitted / eod.expected) * 100));
+
+        // New joiners are users of the platform
+        expect(newJoiners).toBeGreaterThanOrEqual(0);
+        expect(newJoiners).toBeLessThanOrEqual(total);
+
+    });
+
     await test.step('Departments, designations and locations match the organization masters', async () => {
 
         await sidebar.clickLink('/admin/org-masters');
@@ -100,5 +117,6 @@ test('Sync-4 | Verify admin dashboard user statistics match the User Management 
         }
 
     });
+
 
 });

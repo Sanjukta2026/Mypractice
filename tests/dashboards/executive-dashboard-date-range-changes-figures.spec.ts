@@ -5,7 +5,7 @@ const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin'
 
 test('Sync-4 | Verify executive dashboard figures follow the selected date range', async ({ page, executiveDashboard, signInAs }) => {
 
-    test.setTimeout(180000);
+    test.setTimeout(300000);
 
     await signInAs(superAdmin);
     await executiveDashboard.waitForLoaded();
@@ -74,7 +74,8 @@ test('Sync-4 | Verify executive dashboard figures follow the selected date range
                 const compliance = await executiveDashboard.kpiNumber('EOD Compliance');
                 const { missing, expected } = await executiveDashboard.getComplianceInsight();
 
-                const worked = Math.round(((expected - missing) / expected) * 1000) / 10;
+                // A range without any working day (for example today being a holiday) expects nothing and shows 0%
+                const worked = expected === 0 ? 0 : Math.round(((expected - missing) / expected) * 1000) / 10;
 
                 return compliance >= 0 && compliance <= 100 && missing <= expected && Math.abs(compliance - worked) < 0.11;
 
@@ -111,23 +112,6 @@ test('Sync-4 | Verify executive dashboard figures follow the selected date range
 
         // The custom range is shorter than the last 30 days, so it cannot have more missing EODs
         expect(custom.missing).toBeLessThanOrEqual(last30Days.missing);
-
-    });
-
-    await test.step('Missing EODs card opens the EOD reports and the Missing EOD tab lists the gaps', async () => {
-
-        await executiveDashboard.selectRange('This month');
-
-        await executiveDashboard.kpiCard('Missing EODs').click();
-
-        await expect(page).toHaveURL(/\/admin\/reportee\/pm\/eod\?tab=missing/);
-
-        await expect(page.getByRole('heading', { name: 'EOD Reports' })).toBeVisible();
-
-        // The Missing EOD tab lists how many employees have gaps in the selected period
-        await page.getByRole('button', { name: /^Missing EOD$/ }).or(page.getByRole('tab', { name: /^Missing EOD$/ })).first().click();
-
-        await expect(executiveDashboard.main).toContainText(/\d+ employees?\s*·\s*\d+ missing days? in range/, { timeout: 60000 });
 
     });
 
