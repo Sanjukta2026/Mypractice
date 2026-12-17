@@ -1,0 +1,103 @@
+{
+  "tabs": [
+    "Pending",
+    "Approved",
+    "Rejected"
+  ],
+  "sortOptions": {
+    "latest": "Sort: Latest first",
+    "oldest": "Sort: Oldest first",
+    "hours": "Sort: Most hours",
+    "name": "Sort: Employee A–Z"
+  },
+  "emptyStates": {
+    "Pending": "No pending entries",
+    "Approved": "No approved entries yet",
+    "Rejected": "No rejected entries"
+  },
+  "noMatchSearch": "zzzzqq",
+  "views": {
+    "team": {
+      "role": "Super Admin",
+      "path": "/team/approvals",
+      "heading": "Approvals",
+      "subtitle": "Review and act on your team's EOD submissions",
+      "filters": [
+        "Employee",
+        "Project",
+        "Category"
+      ],
+      "dialogButtons": [
+        "Approve",
+        "Reject"
+      ],
+      "totalLabel": "pieces"
+    },
+    "reporting": [
+      {
+        "role": "Super Admin",
+        "path": "/my-reports/approvals",
+        "heading": "Pending Approvals",
+        "subtitle": "EOD submissions from your direct reports awaiting your action as Reporting Manager",
+        "filters": [
+          "Employee"
+        ],
+        "dialogButtons": [
+          "Approve",
+          "Reject"
+        ],
+        "totalLabel": "entries"
+      },
+      {
+        "role": "Project Manager",
+        "path": "/my-reports/approvals",
+        "heading": "Pending Approvals",
+        "subtitle": "EOD submissions from your direct reports awaiting your action as Reporting Manager",
+        "filters": [
+          "Employee"
+        ],
+        "dialogButtons": [
+          "Approve",
+          "Reject"
+        ],
+        "totalLabel": "entries"
+      }
+    ],
+    "escalated": {
+      "role": "Project Manager",
+      "path": "/projects/approvals",
+      "heading": "Escalated Approvals",
+      "subtitle": "Pieces awaiting your decision",
+      "filters": [
+        "Team Lead",
+        "Employee",
+        "Project"
+      ],
+      "dialogButtons": [
+        "Approve",
+        "Reject"
+      ],
+      "totalLabel": "entries"
+    }
+  },
+  "noAccessRoles": [
+    "Employee",
+    "Admin"
+  ],
+  "optionalDialogButtons": [
+    "Request Clarification"
+  ],
+  "seed": {
+    "submitter": "Admin",
+    "reviewer": "Super Admin",
+    "lineItem": {
+      "category": "Administration",
+      "hours": "1h",
+      "status": "Completed"
+    },
+    "nextDayPlan": "QA automation next day plan"
+  },
+  "rejectionReason": "QA automation: rejected to verify the reject flow",
+  "clarificationMessage": "QA automation: please confirm what was worked on",
+  "clarificationReply": "QA automation reply: worked on the planned tasks"
+}
