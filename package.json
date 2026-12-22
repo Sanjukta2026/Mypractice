@@ -9,7 +9,8 @@
     "test:sanity": "playwright test --grep @sanity --project=chromium",
     "test:headed": "playwright test --project=chromium --headed",
     "report": "playwright show-report",
-    "test:mutating": "playwright test --project=chromium --grep @mutating --workers=1"
+    "test:mutating": "playwright test --project=chromium --grep @mutating --workers=1",
+    "typecheck": "tsc --noEmit -p ."
   },
   "keywords": [],
   "author": "",
@@ -17,7 +18,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "dotenv": "^18.0.10"
