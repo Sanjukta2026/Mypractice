@@ -18,6 +18,9 @@ export const dayMonthYear = (date: Date) => `${dayMonth(date)} ${date.getFullYea
 // 06-12-2026
 export const dateInputFormat = (date: Date) => `${twoDigits(date.getDate())}-${twoDigits(date.getMonth() + 1)}-${date.getFullYear()}`;
 
+// Tue 8 Dec
+export const dayLabel = (date: Date) => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getDay()]} ${date.getDate()} ${SHORT_MONTHS[date.getMonth()]}`;
+
 export const addDays = (date: Date, days: number) => {
 
     const result = new Date(date);

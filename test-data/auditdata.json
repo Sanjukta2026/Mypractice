@@ -1,0 +1,98 @@
+{
+  "path": "/admin/audit",
+  "heading": "Audit Log",
+  "subtitle": "Track and monitor system activities for compliance, troubleshooting and accountability.",
+  "columns": [
+    "TIMESTAMP",
+    "ACTOR",
+    "ACTION",
+    "ENTITY",
+    "ENTITY ID",
+    "DETAILS"
+  ],
+  "pageSize": 8,
+  "statLabels": [
+    "Total Logs",
+    "Create",
+    "Update",
+    "Delete",
+    "Activate",
+    "Deactivate",
+    "Other"
+  ],
+  "entities": [
+    {
+      "label": "User",
+      "shown": "User"
+    },
+    {
+      "label": "EOD Entry",
+      "shown": "EOD Entry"
+    },
+    {
+      "label": "Business Rule",
+      "shown": "Business Rule"
+    }
+  ],
+  "actions": [
+    "Create",
+    "Update",
+    "Delete",
+    "Activate",
+    "Deactivate",
+    "Approve",
+    "Reject",
+    "Password Reset"
+  ],
+  "ranges": [
+    "All time",
+    "Last 7 days",
+    "Last 30 days",
+    "Last 90 days",
+    "Custom range"
+  ],
+  "emptyMessage": "No audit events match your filters.",
+  "roleNames": [
+    "Super Admin",
+    "Admin",
+    "Project Manager",
+    "Employee"
+  ],
+  "noAccessRoles": [
+    "Super Admin",
+    "Project Manager",
+    "Employee"
+  ],
+  "adminRole": "Admin",
+  "newUser": {
+    "namePrefix": "QA Audit",
+    "emailName": "qa.audit",
+    "domain": "nforceone.com"
+  },
+  "lifecycle": [
+    {
+      "action": "Create",
+      "details": "Created employee profile: "
+    },
+    {
+      "action": "Update",
+      "details": "Updated employee profile: "
+    },
+    {
+      "action": "Deactivate",
+      "details": "Deactivated: "
+    },
+    {
+      "action": "Activate",
+      "details": "Activated: "
+    },
+    {
+      "action": "Password Reset",
+      "details": "Reset password for: "
+    },
+    {
+      "action": "Delete",
+      "details": "Deleted employee profile: "
+    }
+  ]
+}

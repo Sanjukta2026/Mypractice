@@ -42,6 +42,7 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
     const trend = await employeeDashboard.getWeeklyTrend();
     const recent = await employeeDashboard.getRecentEntries();
     const dashboardText = normalizeText(await employeeDashboard.main.innerText());
+    const missedDates = await employeeDashboard.getMissedSubmissionDates();
 
     const countOf = (status: string) => days.filter(day => day.status === status).length;
 
@@ -186,9 +187,28 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
             }
 
             const date = `${pad(day.day)}-${pad(today.getMonth() + 1)}-${today.getFullYear()}`;
+            const row = history.get(date);
 
-            expect(history.get(date), `${date} is in My EOD History`).toBeDefined();
-            expect(history.get(date), `${date} is ${day.status} on the calendar`).toMatch(expected[day.status]);
+            expect(row, `${date} is in My EOD History`).toBeDefined();
+
+            // A rejected EOD goes back to Draft so that the employee can correct and submit it again: the calendar shows the day as
+            // Missed and offers it under Missed Submissions, while My EOD History keeps the reviewer's decision on the entry
+            const returnedForCorrection = day.status === 'Missed' && /Rejected/.test(row!);
+
+            if (returnedForCorrection) {
+
+                const iso = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(day.day)}`;
+
+                expect(missedDates, `${date} was rejected, so it is offered again under Missed Submissions`).toContain(iso);
+
+                // It is never counted as an approved or a pending day
+                expect(row, `${date} is not approved or pending`).not.toMatch(/Approved|Pending|Submitted/);
+
+            } else {
+
+                expect(row, `${date} is ${day.status} on the calendar`).toMatch(expected[day.status]);
+
+            }
 
         }
 
@@ -217,8 +237,13 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
         expect(utilization.week.approved).toBe(summary.weekApproved);
         expect(utilization.month.approved).toBe(approvedHours(firstDayOfMonth(today)));
 
-        // Recent Entries are the newest days that have an entry: days without an EOD are left out
-        const entries = latestRows.filter(row => !/Missing|Draft/.test(row)).slice(0, recent.length);
+        // Recent Entries are the newest days that have an entry, drafts included: days without an EOD and holidays are left out
+        // The newest days of the whole month collected above: the history page's own first page only covers its default date range
+        const newestFirst = [...history.entries()]
+            .sort(([first], [second]) => second.split('-').reverse().join('').localeCompare(first.split('-').reverse().join('')))
+            .map(([, row]) => row);
+
+        const entries = newestFirst.filter(row => !/Missing|Holiday/.test(row)).slice(0, recent.length);
 
         expect(recent.length).toBeGreaterThan(0);
         expect(entries).toHaveLength(recent.length);
@@ -231,7 +256,11 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
             expect(recent[index].month, `Recent entry ${index + 1} month`).toBe(SHORT_MONTHS[date[1] - 1]);
             expect(recent[index].hours, `Recent entry ${index + 1} hours`).toBe(hoursOf(row));
 
-            const expectedStatus = /Rejected/.test(row) ? 'REJECTED' : /Approved/.test(row) ? 'APPROVED' : 'PENDING';
+            // A rejected day that is offered again under Missed Submissions is back to a draft on the dashboard
+            const [rowDay, rowMonth, rowYear] = date;
+            const returned = missedDates.includes(`${rowYear}-${pad(rowMonth)}-${pad(rowDay)}`);
+
+            const expectedStatus = /Rejected/.test(row) ? (returned ? 'DRAFT' : 'REJECTED') : /Approved/.test(row) ? 'APPROVED' : /Draft/.test(row) ? 'DRAFT' : 'PENDING';
 
             expect(recent[index].status, `Recent entry ${index + 1} status`).toBe(expectedStatus);
 

@@ -140,13 +140,38 @@ test('Sync-4 | Verify project manager dashboard tables, utilization hours and dr
         // The report fills in after the page opens: wait for its figures
         await expect.poll(async () => normalizeText(await page.locator('main').innerText())).toMatch(/\d+% Overall Utilization.*Total Approved Hours/);
 
-        const report = normalizeText(await page.locator('main').innerText());
+        let report = normalizeText(await page.locator('main').innerText());
+
+        // The project overview of the report is paged: every page is read (the first pager on the page is the one of the projects)
+        const projectsPager = page.getByRole('button', { name: 'Next page' }).first();
+        const shownFrom = async () => Number((await page.getByText(/^Showing \d+ to \d+ of \d+ projects$/).innerText()).match(/Showing (\d+)/)![1]);
+
+        for (let guard = 0; guard < 20 && await projectsPager.count() > 0 && await projectsPager.isEnabled(); guard++) {
+
+            const before = await shownFrom();
+
+            await projectsPager.click();
+
+            await expect.poll(shownFrom).toBeGreaterThan(before);
+
+            report += ' ' + normalizeText(await page.locator('main').innerText());
+
+        }
 
         expect(Number(report.match(/(\d+)% Overall Utilization/)![1])).toBe(Math.round(overall));
 
         for (const project of dashboard) {
 
             const row = report.match(new RegExp(`${escapeRegExp(project.name)} (\\d+)% ([\\d.]+)h`));
+
+            // The report lists the projects that have hours: a project without any is not in it
+            if (!row && project.actual === 0) {
+
+                test.info().annotations.push({ type: 'no hours', description: `${project.name} has no hours, so it is not in the Projects Utilization report` });
+
+                continue;
+
+            }
 
             expect(row, `${project.name} is in the report`).not.toBeNull();
             expect(Number(row![2]), `${project.name} actual hours`).toBe(project.actual);

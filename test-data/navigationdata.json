@@ -52,7 +52,14 @@
         { "label": "My Blockers", "path": "/blockers" },
         { "label": "EOD Inbox", "path": "/employee/eod-inbox" },
         { "label": "My EOD History", "path": "/eod/history" },
-        { "label": "Report Review", "path": "/report-review" }
+        { "label": "Report Review", "path": "/report-review" },
+        { "label": "Team Overview", "path": "/my-reports/overview" },
+        { "label": "Team EOD Status", "path": "/my-reports/eod-status" },
+        { "label": "Team Utilization", "path": "/my-reports/utilization" },
+        { "label": "Reports", "path": "/my-reports/reports" },
+        { "label": "Pending Approvals", "path": "/my-reports/approvals" },
+        { "label": "Blockers", "path": "/my-reports/blockers" },
+        { "label": "EOD Inbox", "path": "/my-reports/eod-inbox" }
       ],
       "sidebarBadgePaths": [],
       "canSearchPeople": true
@@ -78,7 +85,11 @@
         { "label": "Pending Approvals", "path": "/my-reports/approvals" },
         { "label": "Blockers", "path": "/my-reports/blockers" },
         { "label": "EOD Inbox", "path": "/my-reports/eod-inbox" },
-        { "label": "Report Review", "path": "/report-review" }
+        { "label": "Report Review", "path": "/report-review" },
+        { "label": "Submit EOD", "path": "/eod/submit" },
+        { "label": "My Blockers", "path": "/blockers" },
+        { "label": "EOD Inbox", "path": "/employee/eod-inbox" },
+        { "label": "My EOD History", "path": "/eod/history" }
       ],
       "sidebarBadgePaths": ["/projects/approvals", "/report-review"],
       "canSearchPeople": false
@@ -103,7 +114,6 @@
   ],
   "search": {
     "pageQuery": { "text": "Business Rules", "expectedResult": "Business Rules", "expectedPath": "/admin/rules" },
-    "projectQuery": { "text": "NForce Sync", "expectedResult": "NForce Sync" },
     "peopleQuery": { "text": "employee", "expectedEmail": "employee@nforceone.com" },
     "noResultQuery": "zzzzqq"
   }

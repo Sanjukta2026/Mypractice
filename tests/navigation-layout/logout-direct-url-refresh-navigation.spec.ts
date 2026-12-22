@@ -31,7 +31,16 @@ test('Sync-2 | Verify logout, direct URL access, page refresh and browser back/f
 
     });
 
-    await test.step('Refresh keeps the user logged in and shows the role dashboard', async () => {
+    await test.step('Refresh keeps the user logged in on the same page, and the logo leads to the role dashboard', async () => {
+
+        await page.reload();
+
+        await expect(page).toHaveURL(/\/my-reports\/utilization$/);
+        await expect(sidebar.sidebar).toBeVisible();
+
+        await sidebar.clickLogo();
+
+        await expect(page).toHaveURL(new RegExp(`${projectManager.homePath}$`));
 
         await page.reload();
 

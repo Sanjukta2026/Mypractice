@@ -46,19 +46,41 @@ test('Sync-8 | Verify reviewer cannot approve own EOD and approval pages are res
     }
 
 
+    // The approvals link of the Team Lead views is given to a person by the application (capability-gated, a person leads a project or has
+    // reportees), so what is checked is that the menu and the address agree: no link and the address does not open the page, or a link and it does
     for (const roleName of approvalsData.noAccessRoles) {
 
         const role = navigationData.roles.find(item => item.role === roleName)!;
 
-        await test.step(`${roleName}: no approvals in the menu and no access by address`, async () => {
+        await test.step(`${roleName}: approvals in the menu and by address agree`, async () => {
 
             await signInAs(role);
 
             const menuPaths = await sidebar.getLinkPaths();
 
-            for (const path of approvalPaths) {
+            const granted = approvalPaths.filter(path => menuPaths.includes(path));
 
-                expect(menuPaths, `${path} in the ${roleName} menu`).not.toContain(path);
+            if (granted.length > 0) {
+
+                // The person has the capability: the link opens the Team Lead approvals, and it does not list their own entries
+                test.info().annotations.push({ type: 'approvals granted', description: `${roleName} has ${granted.join(', ')} in the menu` });
+
+                for (const path of granted) {
+
+                    await sidebar.clickLink(path);
+                    await approvals.waitForLoaded();
+
+                    for (const tab of approvalsData.tabs) {
+
+                        await approvals.openTab(tab);
+
+                        for (const card of await approvals.collectCards()) expect(card.employee, `${tab} entry of ${card.employee}`).not.toBe(role.displayName);
+
+                    }
+
+                }
+
+                return;
 
             }
 

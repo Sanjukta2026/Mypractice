@@ -21,9 +21,12 @@ export class ExecutiveDashboardPage {
 
         this.rangeGroup = page.getByRole('group', { name: 'Date range' });
 
-        this.nextActivityPage = page.getByRole('button', { name: 'Next page' });
+        // Other tables of the page have pagers too: take the one next to "Showing 1 to 5 of 10 events"
+        const activityPager = page.getByText(/^Showing \d+ to \d+ of \d+ events$/).locator('xpath=ancestor::*[.//button[@aria-label="Next page"]][1]');
 
-        this.previousActivityPage = page.getByRole('button', { name: 'Previous page' });
+        this.nextActivityPage = activityPager.getByRole('button', { name: 'Next page' });
+
+        this.previousActivityPage = activityPager.getByRole('button', { name: 'Previous page' });
     }
 
     async waitForLoaded() {

@@ -32,7 +32,8 @@ test('Sync-4 | Verify executive dashboard insights, KPI cards and allocation rec
 
         // Every sentence repeats a number that is also shown elsewhere on the page
         expect(insights).toContain(`${portfolio.Active} active project(s) are currently in progress out of ${portfolio.Total} total`);
-        expect(insights).toContain(`Overall resource utilization is ${utilization}% for the selected period`);
+        // The sentence writes one decimal (100.0%), the card may not
+        expect(insights).toMatch(new RegExp(`Overall resource utilization is ${utilization}(\\.0)?% for the selected period`));
         expect(insights).toContain(`${under} resource(s) are currently under-utilized`);
         expect(insights).toContain(`${unallocated} employee(s) currently have no active project allocation`);
         expect(insights).toContain(`${attention.length} project(s) currently require attention`);

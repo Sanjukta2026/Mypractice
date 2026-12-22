@@ -70,7 +70,7 @@ export class ApprovalsPage {
         await expect(this.tabs.first()).toBeVisible({ timeout: 60000 });
 
         // The list is either filled or shows its empty state
-        await expect(this.reviewButtons.first().or(this.page.getByText(/^No (pending|approved|rejected) entries/))).toBeVisible({ timeout: 60000 });
+        await expect(this.reviewButtons.first().or(this.page.getByText(/^(No (pending|approved|rejected) entries|You're all caught up)/))).toBeVisible({ timeout: 60000 });
 
         // The tasks of the cards load after the cards
         await this.settle();

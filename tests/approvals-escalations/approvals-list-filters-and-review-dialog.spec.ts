@@ -216,7 +216,7 @@ test('Sync-8 | Verify approvals list, tabs, filters, sorting and review dialog',
         // One button clears all the filters
         await approvals.clearAllFilters();
 
-        expect((await approvals.getPagination()).total).toBe(total);
+        await expect.poll(async () => (await approvals.getPagination()).total, { message: 'Clearing the filter shows every entry again' }).toBe(total);
 
         await expect(approvals.main.getByRole('button', { name: 'Clear all filters' })).toHaveCount(0);
 
@@ -245,12 +245,24 @@ test('Sync-8 | Verify approvals list, tabs, filters, sorting and review dialog',
 
         }
 
+        const signature = (items: typeof cards) => items.map(card => `${card.employee}|${card.loggedHours}`).sort();
+        const before = signature(await approvals.getCards(projectOptions));
+
         await approvals.sortBy(approvalsData.sortOptions.hours);
 
-        cards = await approvals.getCards(projectOptions);
+        // What "Most hours" sorts by is not clear (the hours of the entry or of the whole day, see doubts.txt), so what is checked is that the
+        // sort only reorders: the same entries are shown, none lost and none twice. The order that was seen is kept as an annotation
+        await expect.poll(async () => {
 
-        // The exact order of equal and unequal hours is not clear (see doubts.txt), so this checks that the most hours come before the least
-        expect(cards[0].loggedHours, 'Most hours first').toBeGreaterThanOrEqual(cards[cards.length - 1].loggedHours);
+            cards = await approvals.getCards(projectOptions);
+
+            return signature(cards).length;
+
+        }, { message: 'The entries are listed again after the sort' }).toBe(before.length);
+
+        expect(signature(cards), 'Sorting by hours keeps the same entries').toEqual(before);
+
+        test.info().annotations.push({ type: 'most hours order', description: cards.map(card => `${card.loggedHours}h`).join(', ') });
 
         await approvals.sortBy(approvalsData.sortOptions.name);
 
@@ -356,7 +368,7 @@ test('Sync-8 | Verify approvals list, tabs, filters, sorting and review dialog',
 
                 }
 
-                // Nothing else than the actions and the close button. Request Clarification is only offered to the reporting manager of the employee
+                // Nothing else than the actions and the close button. Request Clarification is only offered to the reporting manager of the employee, and an entry that already has a thread offers View clarification chat instead
                 const buttons = (await approvals.dialog.getByRole('button').allInnerTexts()).map(text => text.trim()).filter(text => text !== '');
 
                 expect([...view.dialogButtons, ...approvalsData.optionalDialogButtons]).toEqual(expect.arrayContaining(buttons));

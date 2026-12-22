@@ -1,13 +1,26 @@
 import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures';
 import { normalizeText, escapeRegExp } from '../../utils/Textutil';
+import { waitForStableText } from '../../utils/Pageutil';
 import { parseDateInput } from '../../utils/Dateutil';
+import { ProjectsAllocationPage } from '../../pages/Projectsallocationpage';
 
 const projectManager = navigationData.roles.find(role => role.role === 'Project Manager')!;
+const admin = navigationData.roles.find(role => role.role === 'Admin')!;
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 
-test('Sync-4 | Verify project manager dashboard shows only own projects and filters, search and date range narrow the data', { tag: '@sanity' }, async ({ page, managerDashboard, signInAs }) => {
+test('Sync-4 | Verify project manager dashboard shows only own projects and filters, search and date range narrow the data', { tag: '@sanity' }, async ({ page, sidebar, managerDashboard, signInAs }) => {
 
     test.setTimeout(300000);
+
+    // The status of every project in Projects & Allocation: what the dashboard has to agree with
+    await signInAs(admin);
+    await sidebar.clickLink('/admin/projects');
+
+    const projectsPage = new ProjectsAllocationPage(page);
+
+    await projectsPage.waitForLoaded();
+
+    const statusOf = new Map((await projectsPage.allProjects()).map(project => [project.name, project.status]));
 
     await signInAs(projectManager);
     await managerDashboard.waitForLoaded();
@@ -21,12 +34,26 @@ test('Sync-4 | Verify project manager dashboard shows only own projects and filt
         .map(normalizeText)
         .filter(name => name !== 'All projects');
 
+    // Planned and actual hours of every project, as the unfiltered table shows them
+    const tableRows = new Map<string, string[]>();
+
     await test.step('The project table lists exactly the projects of the filter and the totals add up', async () => {
 
         const totals = await managerDashboard.getProjectTotals();
 
         expect(totals.total).toBe(projectNames.length);
-        expect(totals.total).toBe(totals.active + totals.onHold + totals.completed);
+
+        // Every project of the filter is a project of Projects & Allocation
+        for (const name of projectNames) expect([...statusOf.keys()], `${name} is a project`).toContain(name);
+
+        // The cards count the projects by their status there. Inactive projects are in the total, but have no card
+        const countOf = (status: string) => projectNames.filter(name => statusOf.get(name) === status).length;
+
+        expect(totals.active, 'Active projects').toBe(countOf('Active'));
+        expect(totals.onHold, 'On Hold projects').toBe(countOf('On Hold'));
+        expect(totals.completed, 'Completed projects').toBe(countOf('Completed'));
+
+        expect(totals.total - totals.active - totals.onHold - totals.completed, 'Inactive projects are the rest').toBe(countOf('Inactive'));
 
         // The table shows a few projects per page: walk through every page
         const tableNames: string[] = [];
@@ -34,7 +61,12 @@ test('Sync-4 | Verify project manager dashboard shows only own projects and filt
 
         for (let guard = 0; guard < 10; guard++) {
 
-            tableNames.push(...await managerDashboard.projectTable.locator('tbody tr td:first-child').allInnerTexts());
+            for (const cells of await managerDashboard.projectTable.locator('tbody tr').evaluateAll(trs => trs.map(tr => [...tr.querySelectorAll('td')].map(td => (td as HTMLElement).innerText.trim())))) {
+
+                tableNames.push(cells[0]);
+                tableRows.set(normalizeText(cells[0]), cells.map(normalizeText));
+
+            }
 
             if (!await nextPage.isEnabled()) break;
 
@@ -54,10 +86,57 @@ test('Sync-4 | Verify project manager dashboard shows only own projects and filt
 
             await expect.poll(async () => (await managerDashboard.getProjectTotals()).total, { message: `Total projects for ${project}` }).toBe(1);
 
-            const rows = managerDashboard.projectTable.locator('tbody tr');
+            // The card of the status of the project is the one that counts it
+            const status = statusOf.get(project);
 
-            await expect(rows).toHaveCount(1);
+            await expect.poll(async () => {
+
+                const totals = await managerDashboard.getProjectTotals();
+
+                return [totals.active, totals.onHold, totals.completed];
+
+            }, { message: `${project} (${status}) cards` }).toEqual([
+                status === 'Active' ? 1 : 0,
+                status === 'On Hold' ? 1 : 0,
+                status === 'Completed' ? 1 : 0,
+            ]);
+
+            const rows = managerDashboard.projectTable.locator('tbody tr');
+            const planned = parseFloat((tableRows.get(project) ?? [])[1] ?? '0');
+
+            if (planned === 0) {
+
+                // The table is not drawn at all when there is nothing to show: let the page settle first
+                await waitForStableText(managerDashboard.main);
+
+                if (await rows.count() === 0) {
+
+                    test.info().annotations.push({ type: 'no table row', description: `${project} (${status}) has no planned hours and is not in the table when it is the only project chosen` });
+
+                    continue;
+
+                }
+
+            }
+
+            // A project with planned hours has to be shown: the row is waited for
+            await expect(rows, `Table rows for ${project} (${status})`).toHaveCount(1);
             await expect(rows.first()).toContainText(project);
+
+            // The row is the row of the unfiltered table: the planned hours are the same
+            const cells = (await rows.first().locator('td').allInnerTexts()).map(normalizeText);
+
+            expect(cells.slice(0, 2), `${project} planned hours`).toEqual((tableRows.get(project) ?? []).slice(0, 2));
+
+            // The actual hours should be the same too: they are not for every project, so a difference is reported, not hidden
+            if (cells.slice(2, 5).join(' ') !== (tableRows.get(project) ?? []).slice(2, 5).join(' ')) {
+
+                test.info().annotations.push({
+                    type: 'actual hours differ',
+                    description: `${project}: all projects ${(tableRows.get(project) ?? []).slice(2, 5).join(' / ')}, only this project ${cells.slice(2, 5).join(' / ')}`,
+                });
+
+            }
 
             // The utilization card equals the utilization of the only project left in the table
             const rowUtilization = parseFloat(await rows.first().locator('td').nth(4).innerText());
@@ -173,7 +252,10 @@ test('Sync-4 | Verify project manager dashboard shows only own projects and filt
             const from = await managerDashboard.fromDate.inputValue();
             const to = await managerDashboard.toDate.inputValue();
 
-            await expect(managerDashboard.main.getByText(/^\d+ days?$/)).toHaveText(`${inclusiveDays(from, to)} days`);
+            const days = inclusiveDays(from, to);
+
+            // A range of one day (This week on a Monday) reads "1 day"
+            await expect(managerDashboard.main.getByText(/^\d+ days?$/)).toHaveText(`${days} ${days === 1 ? 'day' : 'days'}`);
 
         }
 

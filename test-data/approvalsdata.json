@@ -81,11 +81,11 @@
     }
   },
   "noAccessRoles": [
-    "Employee",
-    "Admin"
+    "Employee"
   ],
   "optionalDialogButtons": [
-    "Request Clarification"
+    "Request Clarification",
+    "View clarification chat"
   ],
   "seed": {
     "submitter": "Admin",
