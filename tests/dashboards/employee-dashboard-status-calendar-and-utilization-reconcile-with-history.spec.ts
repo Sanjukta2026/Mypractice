@@ -150,26 +150,48 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
 
         }).toBe(true);
 
-        history.clear();
+        // The list is drawn again after the dates are chosen, and it comes in pages: the rows of every page are collected again until they are as many
+        // as the total the page shows
+        await expect.poll(async () => {
 
-        for (;;) {
+            history.clear();
 
-            for (const text of await eodHistory.rowTexts()) {
-                history.set(text.slice(0, 10), text);
+            // Back to the first page
+            while (await eodHistory.previousPage.isVisible() && await eodHistory.previousPage.isEnabled()) {
+
+                const before = (await eodHistory.getPagination()).from;
+
+                await eodHistory.previousPage.click();
+
+                await expect.poll(async () => (await eodHistory.getPagination()).from).toBeLessThan(before);
+
             }
 
-            // The page buttons are not shown when everything fits on one page
-            if (!(await eodHistory.nextPage.isVisible()) || await eodHistory.nextPage.isDisabled()) {
-                break;
+            for (;;) {
+
+                for (const text of await eodHistory.rowTexts()) {
+                    history.set(text.slice(0, 10), text);
+                }
+
+                // The page buttons are not shown when everything fits on one page
+                if (!(await eodHistory.nextPage.isVisible()) || await eodHistory.nextPage.isDisabled()) {
+                    break;
+                }
+
+                const before = (await eodHistory.getPagination()).from;
+
+                await eodHistory.nextPage.click();
+
+                await expect.poll(async () => (await eodHistory.getPagination()).from).not.toBe(before);
+
             }
 
-            const before = (await eodHistory.getPagination()).from;
+            // The total is shown with the pages: a list that fits on one page has no pager
+            const total = await eodHistory.pagination.isVisible() ? (await eodHistory.getPagination()).total : (await eodHistory.rowTexts()).length;
 
-            await eodHistory.nextPage.click();
+            return history.size === total;
 
-            await expect.poll(async () => (await eodHistory.getPagination()).from).not.toBe(before);
-
-        }
+        }, { message: 'The whole history of the range is collected', timeout: 60000 }).toBe(true);
 
         // How each calendar status looks in the history list
         const expected: Record<string, RegExp> = {
@@ -226,10 +248,11 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
         }
 
         // Approved hours of the week and of the month are the hours of the approved days in the history
+        // The days of the history are dates without a time: the start of the range is the start of its day too
         const approvedHours = (from: Date) => [...history.entries()]
             .filter(([date, row]) => {
                 const [day, month, year] = date.split('-').map(Number);
-                return new Date(year, month - 1, day).getTime() >= from.getTime() && /Approved/.test(row);
+                return new Date(year, month - 1, day).getTime() >= new Date(from.getFullYear(), from.getMonth(), from.getDate()).getTime() && /Approved/.test(row);
             })
             .reduce((sum, [, row]) => sum + hoursOf(row), 0);
 

@@ -85,6 +85,15 @@ test('Sync-18 | Verify Audit Log filters', { tag: '@sanity' }, async ({ sidebar,
 
             await auditLog.filter({ entity: entity.label });
 
+            // The table and the cards are drawn again after the filter: they are read when they hold fewer logs than all of them and agree
+            await expect.poll(async () => {
+
+                const current = await auditLog.total();
+
+                return current > 0 && current < all && (await auditLog.stats()).total === current;
+
+            }, { message: `${entity.label}: the filter is applied` }).toBe(true);
+
             const total = await auditLog.total();
             const stats = await auditLog.stats();
 

@@ -148,7 +148,7 @@ test('Sync-4 | Verify employee dashboard shortcuts and widgets open the right pa
         await sidebar.clickLink(employee.homePath);
         await waitForDashboard();
 
-        await employeeDashboard.main.getByRole('link', { name: 'View all' }).or(employeeDashboard.main.getByRole('button', { name: 'View all' })).first().click();
+        await employeeDashboard.recentEntriesViewAll.click();
 
         await expect(page).toHaveURL(/\/eod\/history$/);
 

@@ -16,8 +16,9 @@ export default defineConfig({
   // Retry failed tests in CI
   retries: process.env.CI ? 2 : 0,
 
-  // Number of parallel workers
-  workers: process.env.CI ? 2 : undefined,
+  // Number of parallel workers. The application runs on a shared dev server that slows down and times out when it gets more than a few
+  // users at once, so the number is limited (WORKERS=1 for a single user, for example for the tests that change data)
+  workers: Number(process.env.WORKERS) || 2,
 
   // Test execution timeout
   timeout: 30000,
@@ -43,7 +44,7 @@ export default defineConfig({
 
     video: 'retain-on-failure',
 
-    trace: 'on-first-retry'
+    trace: 'retain-on-failure'
   },
 
   // Cross-browser execution

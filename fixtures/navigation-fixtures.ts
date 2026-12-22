@@ -1,4 +1,5 @@
 
+import { gotoWithRetry } from '../utils/Pageutil';
 import { test as base, expect } from './test-fixtures';
 import { SidebarPage } from '../pages/Sidebarpage';
 import { TopBarPage } from '../pages/Topbarpage';
@@ -35,7 +36,7 @@ export const test = base.extend<NavigationFixtures>({
 
             const signInButton = page.getByRole('button', { name: 'Sign in' });
 
-            await page.goto('/login');
+            await gotoWithRetry(page, '/login');
 
             // Either the login form shows (nobody logged in) or the app opens (someone is logged in)
             await signInButton.or(topBar.accountButton).first().waitFor();

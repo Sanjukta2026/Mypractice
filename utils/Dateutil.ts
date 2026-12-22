@@ -37,8 +37,15 @@ export const firstDayOfPreviousMonth = (date: Date) => new Date(date.getFullYear
 
 export const lastDayOfPreviousMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 0);
 
-// Weeks start on Monday
-export const mondayOfWeek = (date: Date) => addDays(date, -((date.getDay() + 6) % 7));
+// Weeks start on Monday. The result is the start of that day: dates of the app have no time, so a range that starts with the time of day of `date`
+// would leave out the entries of its own first day
+export const mondayOfWeek = (date: Date) => {
+
+    const monday = addDays(date, -((date.getDay() + 6) % 7));
+
+    return new Date(monday.getFullYear(), monday.getMonth(), monday.getDate());
+
+};
 
 // "13-12-2026" -> Date
 export const parseDateInput = (text: string) => {

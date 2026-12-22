@@ -54,3 +54,24 @@ export async function pendingTabCount(page: Page): Promise<number> {
     return last;
 
 }
+
+// Opens an address and tries again when the browser lost the network for a moment (net::ERR_NETWORK_CHANGED, ERR_CONNECTION_RESET and similar)
+export async function gotoWithRetry(page: import('@playwright/test').Page, url: string, attempts = 3) {
+
+    for (let attempt = 1; ; attempt++) {
+
+        try {
+
+            return await page.goto(url);
+
+        } catch (error) {
+
+            if (attempt >= attempts || !/net::ERR_/.test(String(error))) throw error;
+
+            await page.waitForTimeout(1000 * attempt);
+
+        }
+
+    }
+
+}

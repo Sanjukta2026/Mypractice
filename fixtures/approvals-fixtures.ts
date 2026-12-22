@@ -56,17 +56,34 @@ export const test = base.extend<ApprovalsFixtures>({
 
             const missing = await history.collectEntries();
 
+            let day: Date | undefined = missing.map(entry => entry.date).sort((first, second) => second.getTime() - first.getTime())[0];
+
+            // Today is not marked Missing while it is still open: when nobody has logged it yet it is a day without an entry too
+            if (!day) {
+
+                await history.filterByStatus('All');
+
+                await expect.poll(async () => (await history.pageEntries()).length).toBeGreaterThan(0);
+
+                const everything = await history.collectEntries();
+
+                const now = new Date();
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const weekend = today.getDay() === 0 || today.getDay() === 6;
+
+                if (!weekend && !everything.some(entry => entry.date.getTime() === today.getTime())) day = today;
+
+            }
+
             // Every run uses one such day up and an entry cannot be deleted: when none is left the test cannot run, which is not a failure of the app
-            test.skip(missing.length === 0, `${admin.displayName} has no Missing day left to submit a daily log for`);
+            test.skip(!day, `${admin.displayName} has no day left without an entry to submit a daily log for`);
 
-            const day = missing.map(entry => entry.date).sort((first, second) => second.getTime() - first.getTime())[0];
-
-            const isoDate = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+            const isoDate = `${day!.getFullYear()}-${String(day!.getMonth() + 1).padStart(2, '0')}-${String(day!.getDate()).padStart(2, '0')}`;
             const description = `QA approvals ${Date.now()}`;
 
             await new DailyLogPage(page).submitEntry(isoDate, [{ ...approvalsData.seed.lineItem, description }], approvalsData.seed.nextDayPlan);
 
-            return { isoDate, displayDate: dateInputFormat(day), description };
+            return { isoDate, displayDate: dateInputFormat(day!), description };
 
         });
 

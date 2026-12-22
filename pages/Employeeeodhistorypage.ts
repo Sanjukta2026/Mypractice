@@ -12,6 +12,7 @@ export class EmployeeEodHistoryPage {
     readonly rows: Locator;
     readonly pagination: Locator;
     readonly nextPage: Locator;
+    readonly previousPage: Locator;
 
     constructor(page: Page) {
 
@@ -29,6 +30,8 @@ export class EmployeeEodHistoryPage {
         this.pagination = page.getByText(/^Showing \d+ to \d+ of \d+ results$/);
 
         this.nextPage = page.getByRole('button', { name: 'Next page' });
+
+        this.previousPage = page.getByRole('button', { name: 'Previous page' });
     }
 
     async waitForLoaded() {

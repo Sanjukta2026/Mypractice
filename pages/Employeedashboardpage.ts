@@ -189,6 +189,13 @@ export class EmployeeDashboardPage {
 
     }
 
+    // The "View all" of the Recent Entries section: other widgets (Blockers, for example) have a "View all" of their own, so it is the first one after the heading
+    get recentEntriesViewAll(): Locator {
+
+        return this.main.getByText(/^Recent Entries$/i).first().locator('xpath=following::*[self::a or self::button][normalize-space()="View all"][1]');
+
+    }
+
     // "RECENT ENTRIES View all TUE 15 Dec APPROVED N/A 0.0h THU 10 Dec PENDING 0.0h ..."
     async getRecentEntries(): Promise<RecentEntry[]> {
 
