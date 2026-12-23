@@ -1,0 +1,32 @@
+{
+  "history": {
+    "columns": [
+      "Date",
+      "Project",
+      "Task",
+      "Summary",
+      "Hours",
+      "Status",
+      "Submitted at"
+    ],
+    "noMatchSearch": "zzzzqq"
+  },
+  "utilization": {
+    "ranges": [
+      "4 W",
+      "8 W",
+      "3 M"
+    ]
+  },
+  "projects": {
+    "columns": [
+      "Project",
+      "Client",
+      "Status",
+      "Start Date",
+      "End Date",
+      "Team Lead"
+    ],
+    "noMatchSearch": "zzzzqq"
+  }
+}
