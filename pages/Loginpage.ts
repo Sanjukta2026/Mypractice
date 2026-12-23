@@ -17,13 +17,11 @@ export class LoginPage {
         this.password = page.locator('input[autocomplete="current-password"]');
 
         this.loginButton = page.getByRole('button', { name: 'Sign in' });
-
-        //this.showPasswordButton = page.getByRole('button', { name: 'Show password' });
     }
 
     async navigate() {
 
-        await this.page.goto('/web/index.php/auth/login');
+        await this.page.goto('/login');
 
     }
 

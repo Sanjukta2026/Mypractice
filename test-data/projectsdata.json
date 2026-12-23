@@ -1,0 +1,100 @@
+{
+  "path": "/admin/projects",
+  "pocPath": "/admin/status-report-poc",
+  "heading": "Projects & Allocation",
+  "subtitle": "Manage projects and employee allocations across your portfolio.",
+  "projectColumns": [
+    "CODE",
+    "PROJECT NAME",
+    "PROJECT TYPE",
+    "CLIENT",
+    "TIMELINE",
+    "TEAM LEAD",
+    "HEADCOUNT",
+    "STATUS",
+    "ACTIONS"
+  ],
+  "allocationColumns": [
+    "EMPLOYEE",
+    "PROJECT",
+    "ALLOCATION %",
+    "EFFECTIVE FROM",
+    "EFFECTIVE TO",
+    "ACTIONS"
+  ],
+  "statuses": [
+    "Active",
+    "On Hold",
+    "Completed",
+    "Inactive"
+  ],
+  "projectTypes": [
+    "Client",
+    "Internal"
+  ],
+  "percents": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "allocationPageSize": 12,
+  "noProjectsMessage": "No projects match your search or filter.",
+  "noAllocationsMessage": "No allocations match that employee.",
+  "noAllocationsYetMessage": "No allocations yet. Create one above.",
+  "noAccessRoles": [
+    "Project Manager",
+    "Employee"
+  ],
+  "messages": {
+    "summary": "Please fill in the 5 required fields below.",
+    "code": "Code is required.",
+    "name": "Name is required.",
+    "type": "Select a project type.",
+    "client": "Client name is required for this project type.",
+    "teamLead": "Select a team lead.",
+    "manager": "Select a project manager.",
+    "startRequired": "Start date is required.",
+    "invalidDate": "Enter a valid date in DD-MM-YYYY format.",
+    "endBeforeStart": "End Date must be after Start Date.",
+    "duplicateCode": "A project with this code already exists",
+    "created": "Project created",
+    "updated": "Project updated",
+    "allocation": {
+      "created": "Allocation created",
+      "updated": "Allocation updated",
+      "removed": "Allocation removed"
+    }
+  },
+  "qaProject": {
+    "codePrefix": "QAP",
+    "namePrefix": "QA Project",
+    "client": "QA Client"
+  },
+  "editProject": {
+    "code": "QA-EDIT",
+    "name": "QA Edit Project",
+    "newName": "QA Edit Project Renamed",
+    "client": "QA Client",
+    "newClient": "QA Client Two"
+  },
+  "poc": {
+    "heading": "Status Report POC coverage",
+    "subtitle": "Active and On Hold projects with no Status Report POC, or whose POC no longer qualifies.",
+    "columns": [
+      "CODE",
+      "PROJECT",
+      "STATUS",
+      "PROJECT MANAGER",
+      "REASON"
+    ],
+    "remindButton": "Remind PMs",
+    "remindResult": "Reminders sent: \\d+\\. Skipped: \\d+"
+  }
+}

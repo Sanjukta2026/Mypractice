@@ -1,18 +1,52 @@
 {
   "name": "playwright_sync",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright + TypeScript end-to-end tests for NForce Sync",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:data": "playwright test --project=chromium-data --workers=1",
+    "test:regression": "npm run test && npm run test:data",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "test:sanity": "playwright test --project=chromium --grep @sanity",
+    "test:edge": "playwright test --project=edge",
+    "test:edge:data": "playwright test --project=edge-data --workers=1",
+    "test:cross-browser": "playwright test --project=chromium --project=edge",
+    "test:headed": "playwright test --project=chromium --headed",
+    "report": "playwright show-report",
+    "report:allure": "node scripts/allure-report.mts --open",
+    "report:allure:generate": "node scripts/allure-report.mts",
+    "report:flaky": "node scripts/history-summary.mts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check": "npm run typecheck && npm run lint",
+    "typecheck": "tsc --noEmit -p .",
+    "prepare": "husky"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-playwright": "^2.12.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {
     "dotenv": "^18.0.10"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "lint-staged": {
+    "*.{ts,mts}": "eslint --max-warnings=0"
   }
 }

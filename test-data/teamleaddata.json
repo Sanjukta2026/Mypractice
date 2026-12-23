@@ -1,0 +1,84 @@
+{
+  "teamLead": {
+    "role": "Team Lead",
+    "username": "teamlead@nforceone.com",
+    "displayName": "Team Lead",
+    "homePath": "/dashboard",
+    "menu": [
+      { "label": "My Dashboard", "path": "/dashboard" },
+      { "label": "My Projects", "path": "/my-projects" },
+      { "label": "My Blockers", "path": "/blockers" },
+      { "label": "EOD Inbox", "path": "/employee/eod-inbox" },
+      { "label": "Submit EOD", "path": "/eod/submit" },
+      { "label": "My EOD History", "path": "/eod/history" },
+      { "label": "My Utilization", "path": "/utilization" },
+      { "label": "Team Dashboard", "path": "/team/dashboard" },
+      { "label": "Projects I Lead", "path": "/team/projects" },
+      { "label": "Approvals", "path": "/team/approvals" },
+      { "label": "Status Report Approvals", "path": "/team/status-report-approvals" },
+      { "label": "Team Utilization", "path": "/team/utilization" },
+      { "label": "Team Blockers", "path": "/team/blockers" },
+      { "label": "Team Inbox", "path": "/team/eod-inbox" },
+      { "label": "Reports", "path": "/team/reports" },
+      { "label": "Status Reports", "path": "/team/status-reports" }
+    ],
+    "sidebarBadgePaths": [],
+    "canSearchPeople": false
+  },
+  "groups": ["My Work", "Team Lead"],
+  "pages": [
+    { "label": "Team Dashboard", "path": "/team/dashboard", "heading": "Good (Morning|Afternoon|Evening|Night), Team Lead!" },
+    { "label": "Projects I Lead", "path": "/team/projects", "heading": "My Projects" },
+    { "label": "Approvals", "path": "/team/approvals", "heading": "Approvals" },
+    { "label": "Team Utilization", "path": "/team/utilization", "heading": "Team Utilization" },
+    { "label": "Team Blockers", "path": "/team/blockers", "heading": "Blockers" },
+    { "label": "Team Inbox", "path": "/team/eod-inbox", "heading": "EOD Inbox" },
+    { "label": "Reports", "path": "/team/reports", "heading": "Reports" }
+  ],
+  "dashboard": {
+    "subtitle": "Overview of your team's productivity and status",
+    "kpiCards": ["Team Utilization", "Submitted Today", "Pending Approval", "Over-allocated", "Open Blockers"],
+    "sections": ["Team Status", "Blockers Needing Response", "Team Utilization (7 Days)", "Status Distribution", "Utilization Overview"],
+    "statuses": ["Approved", "Pending Approval", "Pending", "Missing", "On Leave", "Submitted", "Holiday", "Weekend"],
+    "cardLinks": [
+      { "card": "Team Utilization", "path": "/team/utilization" },
+      { "card": "Pending Approval", "path": "/team/approvals" },
+      { "card": "Open Blockers", "path": "/team/blockers" }
+    ]
+  },
+  "projects": {
+    "columns": ["PROJECT", "CLIENT", "STATUS", "START DATE", "END DATE", "TEAM SIZE"],
+    "statusOptions": ["Active", "Inactive", "On Hold", "Completed"],
+    "noMatchSearch": "zzzzqq"
+  },
+  "categories": {
+    "heading": "Category Management",
+    "columns": ["CATEGORY NAME", "DESCRIPTION", "STATUS", "ACTIONS"],
+    "actions": ["Edit", "Delete"],
+    "prefix": "QA TL Category",
+    "description": "Created by the Team Lead automation",
+    "editedDescription": "Edited by the Team Lead automation"
+  },
+  "utilization": {
+    "statusOptions": ["Status: All", "Optimal", "Underutilized", "Overallocated", "On Leave", "No EOD", "Holiday"],
+    "sortOptions": ["Sort by: Utilization (High to Low)", "Sort by: Utilization (Low to High)", "Sort by: Name (A-Z)"]
+  },
+  "reports": {
+    "subtitle": "EOD exports and compliance, scoped to your direct reports",
+    "tabs": ["EOD by employee", "Missing EOD"],
+    "presets": ["This week", "This month", "Last month", "Custom"],
+    "exports": ["Excel", "PDF", "CSV"]
+  },
+  "reportee": {
+    "banner": "read-only, system-wide",
+    "projectColumns": ["CODE", "PROJECT NAME", "PROJECT TYPE", "CLIENT", "TIMELINE", "TEAM LEAD", "HEADCOUNT", "STATUS"],
+    "allocationColumns": ["EMPLOYEE NAME", "PROJECT", "ALLOCATION %", "EFFECTIVE FROM", "EFFECTIVE TO"],
+    "pages": [
+      { "label": "Projects & Allocation", "path": "/admin/reportee/pm/projects", "heading": "Projects & Allocation" },
+      { "label": "EOD Reports", "path": "/admin/reportee/pm/eod", "heading": "EOD Reports" },
+      { "label": "Project Utilization", "path": "/admin/reportee/pm/utilization", "heading": "Projects Utilization" }
+    ],
+    "forbidden": "^(new|add|create|edit|delete|remove|assign|save|update|approve|reject)\\b",
+    "teamLeadPaths": ["/team/dashboard", "/team/projects", "/team/utilization", "/team/reports"]
+  }
+}
