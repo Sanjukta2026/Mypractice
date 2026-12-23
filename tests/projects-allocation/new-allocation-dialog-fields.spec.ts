@@ -7,7 +7,7 @@ let allocation: LiveAllocationData;
 // The application fills in today's date from UTC: for a few hours after local midnight (east of UTC) it is one day behind the computer
 const todayInApp = () => new RegExp(`^(${dateInputFormat(new Date())}|${dateInputFormat(new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00'))})$`);
 
-test('Sync-14 | Verify new allocation dialog fields', { tag: '@sanity' }, async ({ sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify new allocation dialog fields', { tag: ['@sanity', '@regression'] }, async ({ sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(180000);
 
@@ -139,9 +139,7 @@ test('Sync-14 | Verify new allocation dialog fields', { tag: '@sanity' }, async 
 
     await test.step('Allocation % offers 10% to 100%', async () => {
 
-        const options = await projectsPage.percentField.locator('option').allInnerTexts();
-
-        expect(options).toEqual(['Select %…', ...projectsData.percents.map(percent => `${percent}%`)]);
+        await expect(projectsPage.percentField.locator('option')).toHaveText(['Select %…', ...projectsData.percents.map(percent => `${percent}%`)]);
 
     });
 

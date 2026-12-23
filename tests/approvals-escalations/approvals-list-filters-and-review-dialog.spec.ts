@@ -9,7 +9,7 @@ const views = [approvalsData.views.team, ...approvalsData.views.reporting, appro
 
 // The values to filter by are taken from the cards on the page, so the test does not depend on who has entries.
 // Opening and closing the review dialog changes nothing, so this test is safe on any data
-test('Sync-8 | Verify approvals list, tabs, filters, sorting and review dialog', { tag: '@sanity' }, async ({ page, sidebar, approvals, signInAs }) => {
+test('Sync-8 | Verify approvals list, tabs, filters, sorting and review dialog', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, approvals, signInAs }) => {
 
     test.setTimeout(420000);
 

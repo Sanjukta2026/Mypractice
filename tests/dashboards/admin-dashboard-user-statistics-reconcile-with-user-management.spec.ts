@@ -2,7 +2,7 @@ import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures'
 
 const admin = navigationData.roles.find(role => role.role === 'Admin')!;
 
-test('Sync-4 | Verify admin dashboard user statistics reconcile with User Management and Organization Masters', { tag: '@sanity' }, async ({ page, sidebar, adminDashboard, userManagement, signInAs }) => {
+test('Sync-4 | Verify admin dashboard user statistics reconcile with User Management and Organization Masters', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, adminDashboard, userManagement, signInAs }) => {
 
     test.setTimeout(180000);
 

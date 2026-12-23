@@ -4,7 +4,7 @@ import { dateInputFormat } from '../../utils/Dateutil';
 
 let allocation: LiveAllocationData;
 
-test('Sync-14 | Verify remove allocation', { tag: '@mutating' }, async ({ sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify remove allocation', { tag: '@regression' }, async ({ sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(240000);
 

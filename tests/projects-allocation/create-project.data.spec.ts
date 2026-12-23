@@ -7,7 +7,7 @@ const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 // 1 Dec 2026, the way the list writes a date
 const listDate = (date: Date) => `${date.getDate()} ${SHORT_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 
-test('Sync-14 | Verify create project', { tag: '@mutating' }, async ({ page, sidebar, projectsPage, pocPage, signInAs }) => {
+test('Sync-14 | Verify create project', { tag: '@regression' }, async ({ page, sidebar, projectsPage, pocPage, signInAs }) => {
 
     test.setTimeout(300000);
 

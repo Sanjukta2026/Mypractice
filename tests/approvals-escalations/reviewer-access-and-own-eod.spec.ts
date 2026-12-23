@@ -1,4 +1,5 @@
 import { test, expect, navigationData, approvalsData } from '../../fixtures/approvals-fixtures';
+import { waitForStableText } from '../../utils/Pageutil';
 
 type View = { role: string; path: string; heading: string; filters: string[] };
 
@@ -12,7 +13,7 @@ const approvalPaths = [...new Set([
 
 // A reviewer never gets their own EOD to approve: it is not listed and the reviewer is not offered as an employee to filter by.
 // Roles without an approvals menu must not reach the pages by typing the address either
-test('Sync-8 | Verify reviewer cannot approve own EOD and approval pages are restricted by role', { tag: '@sanity' }, async ({ page, sidebar, approvals, signInAs }) => {
+test('Sync-8 | Verify reviewer cannot approve own EOD and approval pages are restricted by role', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, approvals, signInAs }) => {
 
     test.setTimeout(480000);
 
@@ -89,7 +90,7 @@ test('Sync-8 | Verify reviewer cannot approve own EOD and approval pages are res
                 await page.goto(path);
 
                 // The page is not shown: no tabs and no entries to review, whatever the app does instead
-                await page.waitForLoadState('networkidle');
+                await waitForStableText(page.locator('main'));
 
                 await expect(approvals.tab('Pending')).toHaveCount(0);
                 await expect(approvals.reviewButtons).toHaveCount(0);

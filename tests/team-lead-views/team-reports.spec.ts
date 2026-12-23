@@ -4,7 +4,7 @@ import * as fs from 'fs';
 
 const data = teamLeadData.reports;
 
-test('Sync-10 | Verify team reports', { tag: '@sanity' }, async ({ page, sidebar, teamDashboard, teamReports, signInAs }) => {
+test('Sync-10 | Verify team reports', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, teamDashboard, teamReports, signInAs }) => {
 
     test.setTimeout(300000);
 
@@ -225,7 +225,7 @@ test('Sync-10 | Verify team reports', { tag: '@sanity' }, async ({ page, sidebar
 
             if (format === 'CSV') {
 
-                const content = fs.readFileSync((await download.path())!, 'utf8');
+                const content = fs.readFileSync((await download.path()), 'utf8');
 
                 for (const name of team) expect(content, name).toContain(name);
 
@@ -253,7 +253,7 @@ test('Sync-10 | Verify team reports', { tag: '@sanity' }, async ({ page, sidebar
 
         expect(personFile.suggestedFilename()).toContain(members[0].name.replace(/ /g, '-'));
 
-        const person = fs.readFileSync((await personFile.path())!, 'utf8');
+        const person = fs.readFileSync((await personFile.path()), 'utf8');
 
         expect(person).toContain(members[0].name);
 
@@ -267,7 +267,7 @@ test('Sync-10 | Verify team reports', { tag: '@sanity' }, async ({ page, sidebar
             page.getByRole('button', { name: 'Download selected' }).click()
         ]);
 
-        const selected = fs.readFileSync((await selectedFile.path())!, 'utf8');
+        const selected = fs.readFileSync((await selectedFile.path()), 'utf8');
 
         expect(selected).toContain(members[members.length - 1].name);
 

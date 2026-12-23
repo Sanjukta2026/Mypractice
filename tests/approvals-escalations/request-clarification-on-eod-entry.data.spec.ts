@@ -1,15 +1,18 @@
-import { test, expect, navigationData, approvalsData } from '../../fixtures/approvals-fixtures';
+import { test, expect, reviewer } from '../../fixtures/flows-fixtures';
+import approvalsData from '../../test-data/approvalsdata.json';
 
-const submitter = navigationData.roles.find(role => role.role === approvalsData.seed.submitter)!;
-const reviewer = navigationData.roles.find(role => role.role === approvalsData.seed.reviewer)!;
 const view = approvalsData.views.reporting.find(item => item.role === reviewer.role)!;
 
 // The whole life of a clarification: asked, answered, acknowledged, resolved, and then decided
-test('Sync-8 | Verify request clarification on EOD entry', { tag: '@mutating' }, async ({ page, sidebar, approvals, eodInbox, eodHistory, seedEntry, signInAs }) => {
+test('Sync-8 | Verify request clarification on EOD entry', { tag: '@regression' }, async ({ page, sidebar, approvals, eodInbox, eodHistory, newEmployee, onboard, seedEntries, signInAs, signInWith }) => {
 
-    test.setTimeout(360000);
+    test.setTimeout(420000);
 
-    const entry = await seedEntry();
+    const employee = await newEmployee();
+
+    await onboard(employee);
+
+    const [entry] = await seedEntries(employee, 1);
 
     await signInAs(reviewer);
 
@@ -64,9 +67,10 @@ test('Sync-8 | Verify request clarification on EOD entry', { tag: '@mutating' },
         await sidebar.clickLink('/my-reports/eod-inbox');
         await eodInbox.waitForLoaded();
 
+        // eslint-disable-next-line playwright/prefer-to-have-count -- count() of the page object reads the number shown for the tab, it is not a locator
         expect(await eodInbox.count('Needs Response')).toBe(reviewerThreads + 1);
 
-        await signInAs(submitter);
+        await signInWith(employee.email, employee.password);
 
         await sidebar.clickLink('/employee/eod-inbox');
         await eodInbox.waitForLoaded();
@@ -74,7 +78,7 @@ test('Sync-8 | Verify request clarification on EOD entry', { tag: '@mutating' },
         await eodInbox.openThread(entry.displayDate);
 
         await expect(page.getByText(approvalsData.clarificationMessage, { exact: true }).first()).toBeVisible();
-        expect(await eodInbox.rowStatus(entry.displayDate)).toBe('Needs Response');
+        await expect.poll(() => eodInbox.rowStatus(entry.displayDate)).toBe('Needs Response');
 
     });
 
@@ -132,13 +136,13 @@ test('Sync-8 | Verify request clarification on EOD entry', { tag: '@mutating' },
 
         await approvals.approveEntry(entry.description);
 
-        await signInAs(submitter);
+        await signInWith(employee.email, employee.password);
 
         // The employee sees the clarification as resolved
         await sidebar.clickLink('/employee/eod-inbox');
         await eodInbox.waitForLoaded();
 
-        expect(await eodInbox.rowStatus(entry.displayDate)).toBe('Resolved');
+        await expect.poll(() => eodInbox.rowStatus(entry.displayDate)).toBe('Resolved');
 
         await sidebar.clickLink('/eod/history');
         await eodHistory.waitForLoaded();

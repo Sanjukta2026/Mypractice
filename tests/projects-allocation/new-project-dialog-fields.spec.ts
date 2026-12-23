@@ -2,7 +2,7 @@ import { test, expect, admin, projectsData } from '../../fixtures/projects-fixtu
 import { addDays, dateInputFormat } from '../../utils/Dateutil';
 import { isoDate, personName } from '../../pages/Projectsallocationpage';
 
-test('Sync-14 | Verify new project dialog fields', { tag: '@sanity' }, async ({ sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify new project dialog fields', { tag: ['@sanity', '@regression'] }, async ({ sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(180000);
 
@@ -43,12 +43,12 @@ test('Sync-14 | Verify new project dialog fields', { tag: '@sanity' }, async ({ 
 
     await test.step('The fields start empty, the project starts today and the date fields show the format', async () => {
 
-        expect(await projectsPage.codeField.inputValue()).toBe('');
-        expect(await projectsPage.nameField.inputValue()).toBe('');
-        expect(await projectsPage.teamLeadField.inputValue()).toBe('');
-        expect(await projectsPage.managerField.inputValue()).toBe('');
+        await expect(projectsPage.codeField).toHaveValue('');
+        await expect(projectsPage.nameField).toHaveValue('');
+        await expect(projectsPage.teamLeadField).toHaveValue('');
+        await expect(projectsPage.managerField).toHaveValue('');
         expect(await projectsPage.startField.inputValue()).toMatch(new RegExp(`^(${dateInputFormat(new Date())}|${dateInputFormat(new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00'))})$`));
-        expect(await projectsPage.endField.inputValue()).toBe('');
+        await expect(projectsPage.endField).toHaveValue('');
 
         await expect(projectsPage.startField).toHaveAttribute('placeholder', 'DD-MM-YYYY');
         await expect(projectsPage.endField).toHaveAttribute('placeholder', 'DD-MM-YYYY');
@@ -60,7 +60,7 @@ test('Sync-14 | Verify new project dialog fields', { tag: '@sanity' }, async ({ 
 
     await test.step('Project Type offers Client and Internal, and only a client project has a client name', async () => {
 
-        expect(await projectsPage.typeField.locator('option').allInnerTexts()).toEqual(['Select Project Type…', ...projectsData.projectTypes]);
+        await expect(projectsPage.typeField.locator('option')).toHaveText(['Select Project Type…', ...projectsData.projectTypes]);
 
         await expect(projectsPage.clientField).toHaveCount(0);
 
@@ -143,8 +143,8 @@ test('Sync-14 | Verify new project dialog fields', { tag: '@sanity' }, async ({ 
         await projectsPage.openNewProject();
 
         // What was typed before is gone
-        expect(await projectsPage.codeField.inputValue()).toBe('');
-        expect(await projectsPage.teamLeadField.inputValue()).toBe('');
+        await expect(projectsPage.codeField).toHaveValue('');
+        await expect(projectsPage.teamLeadField).toHaveValue('');
 
         await projectsPage.closeButton.click();
 

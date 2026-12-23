@@ -3,7 +3,7 @@ import { test, expect, navigationData } from '../../fixtures/navigation-fixtures
 
 const { peopleQuery } = navigationData.search;
 
-test('Sync-2 | Verify global search shows people only to the allowed roles', async ({ topBar, signInAs }) => {
+test('Sync-2 | Verify global search shows people only to the allowed roles', { tag: '@regression' }, async ({ topBar, signInAs }) => {
 
     // Signs in as 4 roles, so it needs more than the default 30s
     test.setTimeout(120000);

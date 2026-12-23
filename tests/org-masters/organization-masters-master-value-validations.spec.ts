@@ -13,7 +13,7 @@ test.beforeEach(async ({ signInAs, sidebar, orgMasters }) => {
 for (const master of orgData.masters) {
 
     // Nothing is created here: every attempt is refused or cancelled
-    test(`Sync-16 | Verify Master Value Validations | ${master.tab}`, async ({ orgMasters }) => {
+    test(`Sync-16 | Verify Master Value Validations | ${master.tab}`, { tag: '@regression' }, async ({ orgMasters }) => {
 
         await orgMasters.openMaster(master);
 

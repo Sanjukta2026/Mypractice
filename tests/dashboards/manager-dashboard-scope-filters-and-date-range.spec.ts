@@ -1,14 +1,13 @@
 import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures';
-import { normalizeText, escapeRegExp } from '../../utils/Textutil';
+import { normalizeText } from '../../utils/Textutil';
 import { waitForStableText } from '../../utils/Pageutil';
 import { parseDateInput } from '../../utils/Dateutil';
 import { ProjectsAllocationPage } from '../../pages/Projectsallocationpage';
 
 const projectManager = navigationData.roles.find(role => role.role === 'Project Manager')!;
 const admin = navigationData.roles.find(role => role.role === 'Admin')!;
-const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 
-test('Sync-4 | Verify project manager dashboard shows only own projects and filters, search and date range narrow the data', { tag: '@sanity' }, async ({ page, sidebar, managerDashboard, signInAs }) => {
+test('Sync-4 | Verify project manager dashboard shows only own projects and filters, search and date range narrow the data', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, managerDashboard, signInAs }) => {
 
     test.setTimeout(300000);
 

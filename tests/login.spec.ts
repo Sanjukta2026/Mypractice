@@ -4,7 +4,7 @@ import flowsData from '../test-data/flowsdata.json';
 // Every role opens its own home page after signing in
 for (const role of navigationData.roles) {
 
-    test(`Verify login for ${role.role}`, { tag: '@sanity' }, async ({ page, signInAs, topBar }) => {
+    test(`Verify login for ${role.role}`, { tag: ['@smoke', '@sanity', '@regression'] }, async ({ page, signInAs, topBar }) => {
 
         await signInAs(role);
 
@@ -17,7 +17,7 @@ for (const role of navigationData.roles) {
 }
 
 // An address that belongs to nobody: a wrong password of a real account would count towards its lockout
-test('Verify login is refused for unknown credentials', async ({ page, loginPage }) => {
+test('Verify login is refused for unknown credentials', { tag: '@regression' }, async ({ page, loginPage }) => {
 
     await loginPage.navigate();
 

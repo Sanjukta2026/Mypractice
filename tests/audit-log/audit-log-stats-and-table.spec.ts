@@ -1,6 +1,6 @@
 import { test, expect, admin, navigationData, auditData } from '../../fixtures/audit-fixtures';
 
-test('Sync-18 | Verify Audit Log stats and table', { tag: '@sanity' }, async ({ page, sidebar, auditLog, signInAs }) => {
+test('Sync-18 | Verify Audit Log stats and table', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, auditLog, signInAs }) => {
 
     test.setTimeout(300000);
 

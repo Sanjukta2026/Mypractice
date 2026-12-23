@@ -3,7 +3,7 @@ import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures'
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 const admin = navigationData.roles.find(role => role.role === 'Admin')!;
 
-test('Sync-4 | Verify executive dashboard insights, KPI cards and allocation reconcile with the source modules', { tag: '@sanity' }, async ({ page, sidebar, executiveDashboard, projectsList, unallocatedResources, adminDashboard, signInAs }) => {
+test('Sync-4 | Verify executive dashboard insights, KPI cards and allocation reconcile with the source modules', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, executiveDashboard, projectsList, unallocatedResources, adminDashboard, signInAs }) => {
 
     test.setTimeout(240000);
 

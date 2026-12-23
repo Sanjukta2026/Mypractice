@@ -1,7 +1,7 @@
 import { test, expect, navigationData, approvalsData } from '../../fixtures/approvals-fixtures';
 
 // The same page for every reviewer with direct reports: it shows their own direct reports, so nothing is fixed to a person
-test('Sync-8 | Verify pending approvals for direct reports', async ({ sidebar, approvals, signInAs }) => {
+test('Sync-8 | Verify pending approvals for direct reports', { tag: '@regression' }, async ({ sidebar, approvals, signInAs }) => {
 
     test.setTimeout(240000);
 
@@ -24,7 +24,7 @@ test('Sync-8 | Verify pending approvals for direct reports', async ({ sidebar, a
                 await expect(approvals.filterButton('Employee')).toBeVisible();
 
                 // Every sort order is offered
-                expect(await approvals.sort.locator('option').allInnerTexts()).toEqual(expect.arrayContaining(Object.values(approvalsData.sortOptions)));
+                await expect.poll(() => approvals.sort.locator('option').allInnerTexts()).toEqual(expect.arrayContaining(Object.values(approvalsData.sortOptions)));
 
             });
 

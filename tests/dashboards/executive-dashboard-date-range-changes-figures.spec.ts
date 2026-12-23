@@ -1,9 +1,9 @@
 import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures';
-import { dayMonth, dayMonthYear } from '../../utils/Dateutil';
+import { dayMonth, dayMonthYear, isoDate } from '../../utils/Dateutil';
 
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 
-test('Sync-4 | Verify executive dashboard figures follow the selected date range', async ({ page, executiveDashboard, signInAs }) => {
+test('Sync-4 | Verify executive dashboard figures follow the selected date range', { tag: '@regression' }, async ({ page, executiveDashboard, signInAs }) => {
 
     test.setTimeout(300000);
 
@@ -42,16 +42,11 @@ test('Sync-4 | Verify executive dashboard figures follow the selected date range
 
     };
 
-    // Figures of the last 30 days, read once while the range is opened for the first time
-    let last30Days!: Awaited<ReturnType<typeof readCurrentRange>>;
-
     await test.step('Missing EODs can only grow when the range gets longer', async () => {
 
         const day = await readRange('Today');
         const week = await readRange('Last 7 days');
         const month = await readRange('Last 30 days');
-
-        last30Days = month;
 
         expect(day.missing).toBeLessThanOrEqual(week.missing);
         expect(week.missing).toBeLessThanOrEqual(month.missing);
@@ -103,15 +98,31 @@ test('Sync-4 | Verify executive dashboard figures follow the selected date range
             await expect(page.getByRole('button', { name: String(today.getDate() + 1), exact: true })).toBeDisabled();
         }
 
-        await Promise.all([figuresArrived(), page.getByRole('button', { name: String(firstDay.getDate()), exact: true }).click()]);
+        // The figures of the range that was picked, not of any other request
+        const from = isoDate(firstDay);
+        const to = isoDate(today);
+
+        await Promise.all([
+            page.waitForResponse(response => response.url().includes(`/api/executive/dashboard?from=${from}&to=${to}`) && response.status() === 200),
+            page.getByRole('button', { name: String(firstDay.getDate()), exact: true }).click()
+        ]);
 
         await expect(executiveDashboard.rangeGroup)
             .toContainText(new RegExp(`${dayMonth(firstDay)}( \\d{4})? – ${dayMonthYear(today)}`));
 
-        // The dashboard shows the figures of the range it had before until the answer for the new one arrives: they are read until they follow the chosen range.
-        // The custom range is shorter than the last 30 days, so it cannot have more missing EODs
-        await expect.poll(async () => (await readCurrentRange()).missing, { timeout: 45000, message: 'missing EODs of the custom range are not more than those of the last 30 days' })
-            .toBeLessThanOrEqual(last30Days.missing);
+        const custom = await readCurrentRange();
+
+        // The custom range is shorter than the last 30 days, so it cannot have more missing EODs. The last 30 days are read again now,
+        // as the figures read at the start can be older than the ones of the custom range
+        // A range that was open before may be answered from what the application kept, then no request is sent: the answer is awaited only for a short time
+        const answer = page.waitForResponse(response => response.url().includes('/api/executive/dashboard?') && response.status() === 200, { timeout: 5000 }).catch(() => null);
+
+        await executiveDashboard.selectRange('Last 30 days');
+        await answer;
+
+        const last30DaysNow = await readCurrentRange();
+
+        expect(custom.missing, 'missing EODs of the custom range are not more than those of the last 30 days').toBeLessThanOrEqual(last30DaysNow.missing);
 
     });
 

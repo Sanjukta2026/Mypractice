@@ -3,7 +3,7 @@ import { test, expect, navigationData } from '../../fixtures/navigation-fixtures
 
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 
-test('Sync-2 | Verify sidebar collapse, expand and small-screen menu', async ({ page, sidebar, signInAs }) => {
+test('Sync-2 | Verify sidebar collapse, expand and small-screen menu', { tag: '@regression' }, async ({ page, sidebar, signInAs }) => {
 
     await signInAs(superAdmin);
 

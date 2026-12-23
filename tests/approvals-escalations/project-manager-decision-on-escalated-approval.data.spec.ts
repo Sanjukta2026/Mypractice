@@ -7,7 +7,7 @@ const superAdmin = navigationData.roles.find(role => role.role === team.role)!;
 
 // Escalations cannot be created by a test (they start after the hours set in Business Rules), so this decides the escalations that are pending.
 // It needs two of them and decides them for good: when there are fewer the test is skipped, not failed
-test('Sync-8 | Verify project manager decision on escalated approval', { tag: '@mutating' }, async ({ sidebar, approvals, signInAs }) => {
+test('Sync-8 | Verify project manager decision on escalated approval', { tag: '@regression' }, async ({ sidebar, approvals, signInAs }) => {
 
     test.setTimeout(300000);
 

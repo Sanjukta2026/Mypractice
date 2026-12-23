@@ -1,7 +1,7 @@
 
 import { test, expect, navigationData } from '../../fixtures/navigation-fixtures';
 
-test('Sync-2 | Verify sidebar menu items and links for all roles', { tag: '@sanity' }, async ({ page, sidebar, topBar, signInAs }) => {
+test('Sync-2 | Verify sidebar menu items and links for all roles', { tag: ['@smoke', '@sanity', '@regression'] }, async ({ page, sidebar, topBar, signInAs }) => {
 
     // 4 roles x all their sidebar links, so this test needs more than the default 30s
     test.setTimeout(240000);

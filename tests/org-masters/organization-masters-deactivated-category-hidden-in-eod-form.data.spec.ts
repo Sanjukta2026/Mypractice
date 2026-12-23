@@ -1,8 +1,7 @@
 import { test, expect, admin, employee, orgData } from '../../fixtures/org-masters-fixtures';
 
-const categories = orgData.categories;
 
-test('Sync-16 | Verify Deactivated Category Is Hidden in EOD Form', { tag: '@mutating' }, async ({ page, signInAs, sidebar, orgMasters, eodReport, eodHistory }) => {
+test('Sync-16 | Verify Deactivated Category Is Hidden in EOD Form', { tag: '@regression' }, async ({ signInAs, sidebar, orgMasters, eodReport, eodHistory }) => {
 
     test.setTimeout(240000);
 

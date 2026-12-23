@@ -9,7 +9,7 @@ const projectManager = navigationData.roles.find(role => role.role === view.role
 // This checks the escalations that exist: the project manager's list, and that every role sees the same escalated entries
 const key = (card: ApprovalCard) => `${card.employeeId}|${card.date}|${card.project}|${card.loggedHours}`;
 
-test('Sync-8 | Verify escalated approvals for project manager and escalation visibility', { tag: '@sanity' }, async ({ sidebar, approvals, signInAs }) => {
+test('Sync-8 | Verify escalated approvals for project manager and escalation visibility', { tag: ['@sanity', '@regression'] }, async ({ sidebar, approvals, signInAs }) => {
 
     test.setTimeout(300000);
 

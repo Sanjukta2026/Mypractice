@@ -12,7 +12,7 @@ test.beforeEach(async ({ signInAs, sidebar, orgMasters }) => {
 
 for (const master of orgData.masters) {
 
-    test(`Sync-16 | Verify Deactivate and Activate Master Value | ${master.tab}`, { tag: '@mutating' }, async ({ page, orgMasters }) => {
+    test(`Sync-16 | Verify Deactivate and Activate Master Value | ${master.tab}`, { tag: '@regression' }, async ({ page, orgMasters }) => {
 
         test.setTimeout(150000);
 

@@ -2,7 +2,7 @@ import { test, expect, teamLead, superAdmin, projectManager, employee, teamLeadD
 import { pendingTabCount } from '../../utils/Pageutil';
 import { normalizeText } from '../../utils/Textutil';
 
-test('Sync-10 | Verify team lead menu, page access and role scoping', async ({ page, sidebar, signInAs }) => {
+test('Sync-10 | Verify team lead menu, page access and role scoping', { tag: '@regression' }, async ({ page, sidebar, signInAs }) => {
 
     test.setTimeout(300000);
 

@@ -11,7 +11,7 @@ const data = auditData.newUser;
 // The user list only allows letters in a name and writes it with a capital letter: the time becomes letters, so every run has its own user
 const letters = (digits: string) => [...digits].map((digit, index) => (index === 0 ? 'ABCDEFGHIJ' : 'abcdefghij')[Number(digit)]).join('');
 
-test('Sync-18 | Verify audit entries are created for Admin actions', { tag: '@mutating' }, async ({ page, sidebar, auditLog, userManagement, signInAs }) => {
+test('Sync-18 | Verify audit entries are created for Admin actions', { tag: '@regression' }, async ({ page, sidebar, auditLog, userManagement, signInAs }) => {
 
     test.setTimeout(240000);
 

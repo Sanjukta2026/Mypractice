@@ -1,10 +1,10 @@
 import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures';
-import { dateInputFormat, firstDayOfMonth, mondayOfWeek, monthYear, firstDayOfPreviousMonth } from '../../utils/Dateutil';
+import { monthYear, firstDayOfPreviousMonth } from '../../utils/Dateutil';
 import { normalizeText } from '../../utils/Textutil';
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-4 | Verify employee dashboard shortcuts and widgets open the right pages with the right data', async ({ page, sidebar, employeeDashboard, myProjects, signInAs }) => {
+test('Sync-4 | Verify employee dashboard shortcuts and widgets open the right pages with the right data', { tag: '@regression' }, async ({ page, sidebar, employeeDashboard, myProjects, signInAs }) => {
 
     test.setTimeout(240000);
 
@@ -82,7 +82,7 @@ test('Sync-4 | Verify employee dashboard shortcuts and widgets open the right pa
 
         const projectCount = await myProjects.assignedCount();
 
-        expect(await myProjects.rows.count()).toBe(projectCount);
+        await expect(myProjects.rows).toHaveCount(projectCount);
 
         for (const row of await myProjects.rows.all()) {
 

@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { escapeRegExp, normalizeText } from '../utils/Textutil';
+import { waitUntilStable } from '../utils/Pageutil';
 
 export type ApprovalCard = {
     employee: string;
@@ -88,23 +89,9 @@ export class ApprovalsPage {
 
         const read = async () => Number(normalizeText(await this.tab(name).innerText()).match(/(\d+)$/)?.[1] ?? 0);
 
-        let count = await read();
+        await waitUntilStable(read, 600);
 
-        for (let attempt = 0; attempt < 6; attempt++) {
-
-            await this.page.waitForTimeout(600);
-
-            const next = await read();
-
-            if (next === count) {
-                break;
-            }
-
-            count = next;
-
-        }
-
-        return count;
+        return read();
 
     }
 
@@ -121,15 +108,7 @@ export class ApprovalsPage {
     // Waits until the list stops changing
     async settle() {
 
-        await expect.poll(async () => {
-
-            const first = await this.listSignature();
-
-            await this.page.waitForTimeout(400);
-
-            return first === await this.listSignature();
-
-        }).toBe(true);
+        await waitUntilStable(() => this.listSignature(), 400);
 
     }
 
@@ -269,7 +248,28 @@ export class ApprovalsPage {
 
         }
 
+        // Reading does not move the list: it is left on the page it was opened on, where a test goes on with the cards it has just read
+        await this.goToFirstPage(projectOptions);
+
         return cards;
+
+    }
+
+    async goToFirstPage(projectOptions: string[] = []) {
+
+        for (let step = 0; step < 50; step++) {
+
+            if (await this.previousPage.count() === 0 || await this.previousPage.first().isDisabled()) {
+                return;
+            }
+
+            const firstText = (await this.getCards(projectOptions))[0]?.text;
+
+            await this.previousPage.first().click();
+
+            await expect.poll(async () => (await this.getCards(projectOptions))[0]?.text).not.toBe(firstText);
+
+        }
 
     }
 
@@ -342,8 +342,9 @@ export class ApprovalsPage {
                 const way = attempt++ % 3;
 
                 if (way === 0) await this.page.keyboard.press('Escape');
-                else if (way === 1 && filterName) await this.filterButton(filterName).click({ force: true });
-                else await this.heading.click({ force: true, position: { x: 1, y: 1 } });
+                // The popover covers the page: a normal click would be refused, so this fallback has to be forced
+                else if (way === 1 && filterName) await this.filterButton(filterName).click({ force: true }); // eslint-disable-line playwright/no-force-option
+                else await this.heading.click({ force: true, position: { x: 1, y: 1 } }); // eslint-disable-line playwright/no-force-option
 
             }
 

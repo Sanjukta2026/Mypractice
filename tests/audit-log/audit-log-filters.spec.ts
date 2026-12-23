@@ -29,7 +29,7 @@ async function newestAndOldest(auditLog: AuditLogPage) {
 
 }
 
-test('Sync-18 | Verify Audit Log filters', { tag: '@sanity' }, async ({ sidebar, auditLog, signInAs }) => {
+test('Sync-18 | Verify Audit Log filters', { tag: ['@sanity', '@regression'] }, async ({ sidebar, auditLog, signInAs }) => {
 
     test.setTimeout(400000);
 
@@ -42,9 +42,9 @@ test('Sync-18 | Verify Audit Log filters', { tag: '@sanity' }, async ({ sidebar,
 
     await test.step('Filters offer the entity types, actions and date ranges', async () => {
 
-        expect(await auditLog.entityFilter.locator('option').allInnerTexts()).toEqual(['All Entities', ...auditData.entities.map(entity => entity.label)]);
-        expect(await auditLog.actionFilter.locator('option').allInnerTexts()).toEqual(['All Actions', ...auditData.actions]);
-        expect(await auditLog.rangeFilter.locator('option').allInnerTexts()).toEqual(auditData.ranges);
+        await expect(auditLog.entityFilter.locator('option')).toHaveText(['All Entities', ...auditData.entities.map(entity => entity.label)]);
+        await expect(auditLog.actionFilter.locator('option')).toHaveText(['All Actions', ...auditData.actions]);
+        await expect(auditLog.rangeFilter.locator('option')).toHaveText(auditData.ranges);
 
         await expect(auditLog.actorFilter).toBeVisible();
         await expect(auditLog.applyButton).toBeVisible();

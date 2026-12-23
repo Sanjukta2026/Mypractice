@@ -1,6 +1,6 @@
 import { test, expect, admin, flowsData, projectsData } from '../../fixtures/flows-fixtures';
 
-test('Sync-20 | Verify User Offboarding', { tag: '@mutating' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, workday, userManagement, projectsPage, dailyLog }) => {
+test('Sync-20 | Verify User Offboarding', { tag: '@regression' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, workday, userManagement, projectsPage, dailyLog }) => {
 
     test.setTimeout(420000);
 

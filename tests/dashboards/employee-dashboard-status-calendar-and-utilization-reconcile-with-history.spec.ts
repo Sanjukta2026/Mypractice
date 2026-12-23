@@ -1,11 +1,11 @@
 import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures';
-import { dateInputFormat, firstDayOfMonth, mondayOfWeek, monthYear, firstDayOfPreviousMonth } from '../../utils/Dateutil';
+import { dateInputFormat, firstDayOfMonth, mondayOfWeek } from '../../utils/Dateutil';
 import { normalizeText } from '../../utils/Textutil';
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 const admin = navigationData.roles.find(role => role.role === 'Admin')!;
 
-test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization reconcile with My EOD History and holiday rules', { tag: '@sanity' }, async ({ sidebar, employeeDashboard, eodHistory, businessRules, signInAs }) => {
+test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization reconcile with My EOD History and holiday rules', { tag: ['@sanity', '@regression'] }, async ({ sidebar, employeeDashboard, eodHistory, businessRules, signInAs }) => {
 
     test.setTimeout(300000);
 
@@ -48,7 +48,6 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
 
     // Filled in while My EOD History is open
     const history = new Map<string, string>();
-    let latestRows: string[] = [];
 
     await test.step('Month overview counts match the days drawn on the calendar', async () => {
 
@@ -130,9 +129,6 @@ test('Sync-4 | Verify employee dashboard EOD status, calendar and utilization re
 
         await sidebar.clickLink('/eod/history');
         await eodHistory.waitForLoaded();
-
-        // Read the latest rows before filtering: the dashboard's Recent Entries are the newest ones
-        latestRows = await eodHistory.rowTexts();
 
         // The history has to reach back to the first day of the month and to the Monday of this week
         const from = new Date(Math.min(firstDayOfMonth(today).getTime(), mondayOfWeek(today).getTime()));

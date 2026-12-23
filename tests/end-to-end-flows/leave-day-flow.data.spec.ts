@@ -1,7 +1,7 @@
 import { test, expect, reviewer, flowsData } from '../../fixtures/flows-fixtures';
 import { isoDate } from '../../utils/Dateutil';
 
-test('Sync-20 | Verify Leave Day Flow', { tag: '@mutating' }, async ({ page, sidebar, signInAs, newEmployee, onboard, dailyLog, approvals, eodHistory, dashboard }) => {
+test('Sync-20 | Verify Leave Day Flow', { tag: '@regression' }, async ({ page, sidebar, signInAs, newEmployee, onboard, dailyLog, approvals, eodHistory, dashboard }) => {
 
     test.setTimeout(420000);
 

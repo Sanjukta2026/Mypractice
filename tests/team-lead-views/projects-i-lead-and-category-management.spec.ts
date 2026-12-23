@@ -3,7 +3,7 @@ import { test, expect, teamLead, teamLeadData } from '../../fixtures/team-lead-f
 const data = teamLeadData.projects;
 const categoryData = teamLeadData.categories;
 
-test('Sync-10 | Verify projects I lead and category management', { tag: '@sanity' }, async ({ page, sidebar, teamProjects, teamUtilization, signInAs }) => {
+test('Sync-10 | Verify projects I lead and category management', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, teamProjects, teamUtilization, signInAs }) => {
 
     test.setTimeout(300000);
 
@@ -142,7 +142,7 @@ test('Sync-10 | Verify projects I lead and category management', { tag: '@sanity
         // Every category has an Edit and a Delete action
         await teamProjects.actionsButton(categories[0].name).click();
 
-        expect(await page.getByRole('menuitem').allInnerTexts()).toEqual(categoryData.actions);
+        await expect(page.getByRole('menuitem')).toHaveText(categoryData.actions);
 
         await page.keyboard.press('Escape');
 

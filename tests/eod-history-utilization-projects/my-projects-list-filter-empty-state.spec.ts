@@ -4,7 +4,7 @@ const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 const projectData = eodHistoryData.projects;
 
 // Nothing here depends on which projects the account has: the expected values are read from the page itself
-test('Sync-6 | Verify my projects list, filter and empty state', async ({ sidebar, myProjects, signInAs }) => {
+test('Sync-6 | Verify my projects list, filter and empty state', { tag: '@regression' }, async ({ sidebar, myProjects, signInAs }) => {
 
     test.setTimeout(120000);
 

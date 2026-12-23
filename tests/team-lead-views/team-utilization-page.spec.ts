@@ -4,7 +4,7 @@ import { TeamUtilizationPage } from '../../pages/Teamutilizationpage';
 
 const data = teamLeadData.utilization;
 
-test('Sync-10 | Verify team utilization page', { tag: '@sanity' }, async ({ page, sidebar, teamDashboard, teamUtilization, signInAs }) => {
+test('Sync-10 | Verify team utilization page', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, teamDashboard, teamUtilization, signInAs }) => {
 
     test.setTimeout(300000);
 
@@ -26,8 +26,8 @@ test('Sync-10 | Verify team utilization page', { tag: '@sanity' }, async ({ page
         await expect(teamUtilization.main).toContainText('View and analyze your team\'s utilization and approved hours.');
         await expect(teamUtilization.dateButton).toHaveText(TeamUtilizationPage.dateLabel(new Date()));
 
-        expect(await teamUtilization.statusFilter.locator('option').allInnerTexts()).toEqual(data.statusOptions);
-        expect(await teamUtilization.sortSelect.locator('option').allInnerTexts()).toEqual(data.sortOptions);
+        await expect(teamUtilization.statusFilter.locator('option')).toHaveText(data.statusOptions);
+        await expect(teamUtilization.sortSelect.locator('option')).toHaveText(data.sortOptions);
 
         await expect(teamUtilization.search).toBeVisible();
 

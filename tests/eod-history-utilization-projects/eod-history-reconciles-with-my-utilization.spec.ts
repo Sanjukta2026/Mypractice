@@ -4,7 +4,7 @@ import { sumOf } from '../../utils/Textutil';
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-6 | Verify my utilization days and hours reconcile with the approved entries in my EOD history', { tag: '@sanity' }, async ({ sidebar, eodHistory, myUtilization, signInAs }) => {
+test('Sync-6 | Verify my utilization days and hours reconcile with the approved entries in my EOD history', { tag: ['@sanity', '@regression'] }, async ({ sidebar, eodHistory, myUtilization, signInAs }) => {
 
     test.setTimeout(120000);
 

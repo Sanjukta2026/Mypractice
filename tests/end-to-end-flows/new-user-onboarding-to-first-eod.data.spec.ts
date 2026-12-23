@@ -1,9 +1,8 @@
 import { test, expect, reviewer, flowsData, navigationData } from '../../fixtures/flows-fixtures';
-import { isoDate } from '../../utils/Dateutil';
 
 const employeeRole = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-20 | Verify New User Onboarding to First EOD', { tag: '@mutating' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, workday, changePassword, userManagement, dailyLog, approvals, eodHistory, dashboard }) => {
+test('Sync-20 | Verify New User Onboarding to First EOD', { tag: '@regression' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, workday, changePassword, userManagement, dailyLog, approvals, eodHistory, dashboard }) => {
 
     test.setTimeout(420000);
 

@@ -192,7 +192,7 @@ export class TeamUtilizationPage {
         const number = (pattern: RegExp) => parseFloat(panel.match(pattern)![1]);
 
         return {
-            name: panel.match(/members? (?:\d+ )?[A-Z]{1,2} (.+?) (?:[A-Z\-]+ — |No EOD|Approved|Pending|Missing)/)?.[1] ?? '',
+            name: panel.match(/members? (?:\d+ )?[A-Z]{1,2} (.+?) (?:[A-Z-]+ — |No EOD|Approved|Pending|Missing)/)?.[1] ?? '',
             todayPercent: number(/Today's Utilization (\d+(?:\.\d+)?)%/),
             approved: number(/Approved Hours ([\d.]+)h/),
             available: number(/Available Hours ([\d.]+)h/),

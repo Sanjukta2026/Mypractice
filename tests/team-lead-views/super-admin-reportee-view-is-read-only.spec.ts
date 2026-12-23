@@ -5,7 +5,7 @@ import { waitForStableText } from '../../utils/Pageutil';
 const view = teamLeadData.reportee;
 const forbidden = new RegExp(view.forbidden, 'i');
 
-test('Sync-10 | Verify Super Admin reportee view is read-only', { tag: '@sanity' }, async ({ page, sidebar, teamProjects, projectsList, signInAs }) => {
+test('Sync-10 | Verify Super Admin reportee view is read-only', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, teamProjects, projectsList, signInAs }) => {
 
     test.setTimeout(300000);
 
@@ -112,7 +112,7 @@ test('Sync-10 | Verify Super Admin reportee view is read-only', { tag: '@sanity'
         expect(await changingButtons()).toEqual([]);
 
         // Only a search box and a project filter are offered
-        expect(await page.locator('main input, main select, main textarea').count()).toBe(2);
+        await expect(page.locator('main input, main select, main textarea')).toHaveCount(2);
 
         const total = Number((await page.getByText(/^\d+ allocations?$/).innerText()).match(/^(\d+)/)![1]);
 
@@ -139,7 +139,7 @@ test('Sync-10 | Verify Super Admin reportee view is read-only', { tag: '@sanity'
 
             expect(await changingButtons(), reporteePage.label).toEqual([]);
 
-            expect(await page.locator('main textarea').count(), `${reporteePage.label} has no text areas to write in`).toBe(0);
+            await expect(page.locator('main textarea'), `${reporteePage.label} has no text areas to write in`).toHaveCount(0);
 
         }
 

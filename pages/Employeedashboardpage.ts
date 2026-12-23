@@ -115,19 +115,23 @@ export class EmployeeDashboardPage {
 
     }
 
-    // The newest past working day of the month that has no entry (weekends, holidays and today are not), as yyyy-mm-dd. Null when there is none.
-    // The test employees log this day instead of today: what they leave behind then stays out of the figures of today
-    async latestOpenWorkday(): Promise<string | null> {
+    // The past working days of the month that have no entry (weekends, holidays and today are not), newest first, as yyyy-mm-dd
+    // The test employees log these days instead of today: what they leave behind then stays out of the figures of today
+    async openWorkdays(): Promise<string[]> {
 
         const now = new Date();
 
-        const open = (await this.getCalendarDays())
+        return (await this.getCalendarDays())
             .filter(day => day.status === 'No entry' && day.day < now.getDate())
-            .sort((first, second) => second.day - first.day);
+            .sort((first, second) => second.day - first.day)
+            .map(day => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(day.day).padStart(2, '0')}`);
 
-        if (open.length === 0) return null;
+    }
 
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(open[0].day).padStart(2, '0')}`;
+    // The newest of them. Null when there is none
+    async latestOpenWorkday(): Promise<string | null> {
+
+        return (await this.openWorkdays())[0] ?? null;
 
     }
 

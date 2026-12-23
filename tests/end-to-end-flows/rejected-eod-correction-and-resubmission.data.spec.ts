@@ -1,6 +1,6 @@
 import { test, expect, reviewer, flowsData } from '../../fixtures/flows-fixtures';
 
-test('Sync-20 | Verify Rejected EOD Correction and Resubmission', { tag: '@mutating' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, workday, dailyLog, approvals, eodHistory, dashboard }) => {
+test('Sync-20 | Verify Rejected EOD Correction and Resubmission', { tag: '@regression' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, workday, dailyLog, approvals, eodHistory, dashboard }) => {
 
     test.setTimeout(420000);
 

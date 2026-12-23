@@ -2,7 +2,7 @@ import { test, expect, admin, projectsData } from '../../fixtures/flows-fixtures
 import { addDays, firstDayOfMonth, isoDate } from '../../utils/Dateutil';
 import { personName } from '../../pages/Projectsallocationpage';
 
-test('Sync-20 | Verify Project Setup and Employee Allocation', { tag: '@mutating' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, projectsPage, myProjects, eodReport }) => {
+test('Sync-20 | Verify Project Setup and Employee Allocation', { tag: '@regression' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, projectsPage, myProjects, eodReport }) => {
 
     test.setTimeout(480000);
 

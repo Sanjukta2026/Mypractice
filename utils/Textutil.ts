@@ -31,7 +31,7 @@ export function countsByName(text: string): Record<string, number> {
 
     const counts: Record<string, number> = {};
 
-    for (const match of normalizeText(text).matchAll(/([A-Za-z][A-Za-z ,\-]*?) (\d+)(?= |$)/g)) {
+    for (const match of normalizeText(text).matchAll(/([A-Za-z][A-Za-z ,-]*?) (\d+)(?= |$)/g)) {
         counts[match[1].trim()] = Number(match[2]);
     }
 

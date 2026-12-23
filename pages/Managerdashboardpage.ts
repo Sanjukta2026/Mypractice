@@ -88,7 +88,7 @@ export class ManagerDashboardPage {
 
         const text = normalizeText(await this.kpiCard(label).innerText());
 
-        return parseFloat(text.slice(label.length).replace(/[^\d.\-]/g, ''));
+        return parseFloat(text.slice(label.length).replace(/[^\d.-]/g, ''));
 
     }
 

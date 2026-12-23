@@ -3,7 +3,7 @@ import { escapeRegExp } from '../../utils/Textutil';
 
 const TIMELINE = /^\d{1,2} [A-Z][a-z]{2} \d{4}[–-](Active|On Hold|Completed|Inactive|\d{1,2} [A-Z][a-z]{2} \d{4})$/;
 
-test('Sync-14 | Verify projects list and filters', { tag: '@sanity' }, async ({ page, sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify projects list and filters', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(240000);
 
@@ -111,7 +111,7 @@ test('Sync-14 | Verify projects list and filters', { tag: '@sanity' }, async ({ 
 
     await test.step('Status filter shows only the projects of that status', async () => {
 
-        expect(await projectsPage.statusFilter.locator('option').allInnerTexts()).toEqual(['Filter by status', ...projectsData.statuses]);
+        await expect(projectsPage.statusFilter.locator('option')).toHaveText(['Filter by status', ...projectsData.statuses]);
 
         for (const status of projectsData.statuses) {
 

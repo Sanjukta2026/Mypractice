@@ -3,7 +3,7 @@ import { addDays, dateInputFormat } from '../../utils/Dateutil';
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-6 | Verify EOD history search, status and date range filters work together', async ({ sidebar, eodHistory, signInAs }) => {
+test('Sync-6 | Verify EOD history search, status and date range filters work together', { tag: '@regression' }, async ({ sidebar, eodHistory, signInAs }) => {
 
     test.setTimeout(120000);
 

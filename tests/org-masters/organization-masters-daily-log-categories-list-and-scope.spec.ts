@@ -2,7 +2,7 @@ import { test, expect, admin, orgData } from '../../fixtures/org-masters-fixture
 
 const categories = orgData.categories;
 
-test('Sync-16 | Verify Daily Log Categories List and Scope', async ({ signInAs, sidebar, orgMasters }) => {
+test('Sync-16 | Verify Daily Log Categories List and Scope', { tag: '@regression' }, async ({ signInAs, sidebar, orgMasters }) => {
 
     // The list has several pages and it is read once for every scope
     test.setTimeout(180000);

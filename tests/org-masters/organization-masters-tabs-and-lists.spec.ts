@@ -10,7 +10,7 @@ test.beforeEach(async ({ signInAs, sidebar, orgMasters }) => {
 
 });
 
-test('Sync-16 | Verify Organization Masters Tabs and Lists', { tag: '@sanity' }, async ({ page, orgMasters }) => {
+test('Sync-16 | Verify Organization Masters Tabs and Lists', { tag: ['@sanity', '@regression'] }, async ({ page, orgMasters }) => {
 
     await test.step('The page has its title, description and every tab of the masters', async () => {
 

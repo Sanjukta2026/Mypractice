@@ -2,7 +2,7 @@
 import { test, expect, navigationData } from '../../fixtures/navigation-fixtures';
 
 // Counts come from live data, so we only check that a number is shown (when there is something to count), not which number.
-test('Sync-2 | Verify sidebar notification badges', async ({ sidebar, topBar, signInAs }) => {
+test('Sync-2 | Verify sidebar notification badges', { tag: '@regression' }, async ({ sidebar, topBar, signInAs }) => {
 
     // Signs in as 4 roles, so it needs more than the default 30s
     test.setTimeout(120000);

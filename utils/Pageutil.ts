@@ -75,7 +75,8 @@ export async function gotoWithRetry(page: import('@playwright/test').Page, url: 
 
             if (attempt >= attempts || !/net::ERR_/.test(String(error))) throw error;
 
-            await page.waitForTimeout(1000 * attempt);
+            // Pause before the next try: a growing delay, not a wait for something on the page
+            await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
 
         }
 

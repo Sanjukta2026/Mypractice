@@ -2,7 +2,7 @@ import { test, expect, navigationData } from '../../fixtures/dashboard-fixtures'
 
 const admin = navigationData.roles.find(role => role.role === 'Admin')!;
 
-test('Sync-4 | Verify admin dashboard KPI cards open the right modules', async ({ page, sidebar, adminDashboard, signInAs }) => {
+test('Sync-4 | Verify admin dashboard KPI cards open the right modules', { tag: '@regression' }, async ({ page, sidebar, adminDashboard, signInAs }) => {
 
     test.setTimeout(180000);
 

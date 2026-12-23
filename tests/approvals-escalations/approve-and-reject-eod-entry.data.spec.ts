@@ -1,16 +1,18 @@
-import { test, expect, navigationData, approvalsData } from '../../fixtures/approvals-fixtures';
+import { test, expect, reviewer, flowsData } from '../../fixtures/flows-fixtures';
+import approvalsData from '../../test-data/approvalsdata.json';
 
-const submitter = navigationData.roles.find(role => role.role === approvalsData.seed.submitter)!;
-const reviewer = navigationData.roles.find(role => role.role === approvalsData.seed.reviewer)!;
 const view = approvalsData.views.reporting.find(item => item.role === reviewer.role)!;
 
-// The test submits its own two entries, so it can run again and again. Each one uses a day of the Admin account that has no entry yet
-test('Sync-8 | Verify approve and reject EOD entry', { tag: '@mutating' }, async ({ sidebar, approvals, eodHistory, seedEntry, signInAs }) => {
+// The test has an employee of its own with two entries, so it can run again and again: the employee is deleted at the end
+test('Sync-8 | Verify approve and reject EOD entry', { tag: '@regression' }, async ({ sidebar, approvals, eodHistory, newEmployee, onboard, seedEntries, signInAs, signInWith }) => {
 
-    test.setTimeout(360000);
+    test.setTimeout(420000);
 
-    const toApprove = await seedEntry();
-    const toReject = await seedEntry();
+    const employee = await newEmployee();
+
+    await onboard(employee);
+
+    const [toApprove, toReject] = await seedEntries(employee, 2);
 
     await signInAs(reviewer);
 
@@ -30,9 +32,9 @@ test('Sync-8 | Verify approve and reject EOD entry', { tag: '@mutating' }, async
             const card = cards.find(item => item.text.includes(entry.description));
 
             expect(card, `Card of the entry of ${entry.displayDate}`).toBeDefined();
-            expect(card!.employee).toBe(submitter.displayName);
+            expect(card!.employee).toBe(employee.name);
             expect(card!.date).toBe(entry.isoDate);
-            expect(card!.loggedHours).toBe(1);
+            expect(card!.loggedHours).toBe(Number.parseFloat(flowsData.bench.hours));
 
         }
 
@@ -117,7 +119,7 @@ test('Sync-8 | Verify approve and reject EOD entry', { tag: '@mutating' }, async
 
     await test.step('The employee sees one entry approved and the other rejected in My EOD History', async () => {
 
-        await signInAs(submitter);
+        await signInWith(employee.email, employee.password);
 
         await sidebar.clickLink('/eod/history');
         await eodHistory.waitForLoaded();

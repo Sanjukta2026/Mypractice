@@ -4,7 +4,7 @@ import { normalizeText, escapeRegExp } from '../../utils/Textutil';
 const projectManager = navigationData.roles.find(role => role.role === 'Project Manager')!;
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 
-test('Sync-4 | Verify project manager dashboard tables, utilization hours and drill-down links', async ({ page, sidebar, managerDashboard, projectsList, signInAs }) => {
+test('Sync-4 | Verify project manager dashboard tables, utilization hours and drill-down links', { tag: '@regression' }, async ({ page, sidebar, managerDashboard, projectsList, signInAs }) => {
 
     test.setTimeout(240000);
 

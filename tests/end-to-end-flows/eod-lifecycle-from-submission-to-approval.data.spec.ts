@@ -1,7 +1,7 @@
 import { test, expect, reviewer, flowsData } from '../../fixtures/flows-fixtures';
 import { isoDate } from '../../utils/Dateutil';
 
-test('Sync-20 | Verify EOD Lifecycle From Submission to Approval', { tag: '@mutating' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, changePassword, workday, dailyLog, approvals, eodHistory }) => {
+test('Sync-20 | Verify EOD Lifecycle From Submission to Approval', { tag: '@regression' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, changePassword, workday, dailyLog, approvals, eodHistory }) => {
 
     test.setTimeout(300000);
 

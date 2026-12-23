@@ -8,7 +8,7 @@ const messages = projectsData.messages;
 const start = new Date();
 const typed = (offset: number) => dateInputFormat(addDays(start, offset));
 
-test('Sync-14 | Verify create project validations', { tag: '@sanity' }, async ({ sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify create project validations', { tag: ['@sanity', '@regression'] }, async ({ sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(180000);
 

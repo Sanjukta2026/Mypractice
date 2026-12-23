@@ -4,9 +4,9 @@ import { personName } from '../../pages/Projectsallocationpage';
 
 const edit = projectsData.editProject;
 
-test('Sync-14 | Verify edit project', { tag: '@mutating' }, async ({ page, sidebar, projectsPage, pocPage, signInAs }) => {
+test('Sync-14 | Verify edit project', { tag: '@regression' }, async ({ page, sidebar, projectsPage, pocPage, signInAs }) => {
 
-    test.setTimeout(240000);
+    test.setTimeout(420000);
 
     const start = new Date();
     const end = addDays(start, 60);

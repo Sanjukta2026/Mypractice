@@ -3,7 +3,7 @@ import { test, expect, navigationData } from '../../fixtures/navigation-fixtures
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-2 | Verify breadcrumb, logo navigation and page title', async ({ page, sidebar, topBar, signInAs }) => {
+test('Sync-2 | Verify breadcrumb, logo navigation and page title', { tag: '@regression' }, async ({ page, sidebar, topBar, signInAs }) => {
 
     await signInAs(employee);
 

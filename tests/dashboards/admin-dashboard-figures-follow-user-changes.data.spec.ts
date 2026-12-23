@@ -2,7 +2,7 @@ import { test, expect, admin } from '../../fixtures/flows-fixtures';
 import { AdminDashboardPage } from '../../pages/Admindashboardpage';
 
 // The figures of the Admin dashboard are checked against changes that are made here, so no number is assumed: each one is compared with its own value from before
-test('Sync-4 | Verify admin dashboard figures follow the creation, deactivation and deletion of a user', { tag: '@mutating' }, async ({ page, sidebar, signInAs, newEmployee, userManagement }) => {
+test('Sync-4 | Verify admin dashboard figures follow the creation, deactivation and deletion of a user', { tag: '@regression' }, async ({ page, sidebar, signInAs, newEmployee, userManagement }) => {
 
     test.setTimeout(300000);
 

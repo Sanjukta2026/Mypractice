@@ -1,6 +1,7 @@
 
 import { Page, Locator, expect } from '@playwright/test';
 import { escapeRegExp, normalizeText } from '../utils/Textutil';
+import { waitUntilStable } from '../utils/Pageutil';
 
 export type UtilizationSummary = {
     averagePercent: number;
@@ -60,15 +61,7 @@ export class MyUtilizationPage {
 
         await expect(this.periodLabel).toContainText(this.periodPattern(start, end));
 
-        await expect.poll(async () => {
-
-            const first = await this.mainText();
-
-            await this.page.waitForTimeout(400);
-
-            return first === await this.mainText();
-
-        }).toBe(true);
+        await waitUntilStable(() => this.mainText(), 400);
 
     }
 

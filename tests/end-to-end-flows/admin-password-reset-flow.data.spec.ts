@@ -1,6 +1,6 @@
 import { test, expect, admin, flowsData } from '../../fixtures/flows-fixtures';
 
-test('Sync-20 | Verify Admin Password Reset Flow', { tag: '@mutating' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, changePassword, userManagement }) => {
+test('Sync-20 | Verify Admin Password Reset Flow', { tag: '@regression' }, async ({ page, sidebar, signInAs, signInWith, newEmployee, onboard, changePassword, userManagement }) => {
 
     test.setTimeout(420000);
 

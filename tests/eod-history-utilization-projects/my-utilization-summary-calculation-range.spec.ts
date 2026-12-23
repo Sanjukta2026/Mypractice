@@ -5,7 +5,7 @@ import { sumOf } from '../../utils/Textutil';
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-6 | Verify my utilization summary, calculation and range toggle', async ({ sidebar, myUtilization, signInAs }) => {
+test('Sync-6 | Verify my utilization summary, calculation and range toggle', { tag: '@regression' }, async ({ sidebar, myUtilization, signInAs }) => {
 
     test.setTimeout(120000);
 

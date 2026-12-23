@@ -4,7 +4,7 @@ import { addDays } from '../../utils/Dateutil';
 
 let allocation: LiveAllocationData;
 
-test('Sync-14 | Verify create allocation validations', { tag: '@sanity' }, async ({ sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify create allocation validations', { tag: ['@sanity', '@regression'] }, async ({ sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(240000);
 

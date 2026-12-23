@@ -2,7 +2,7 @@ import { test, expect, admin, orgData } from '../../fixtures/org-masters-fixture
 
 const categories = orgData.categories;
 
-test('Sync-16 | Verify Add and Rename Daily Log Category', { tag: '@mutating' }, async ({ page, signInAs, sidebar, orgMasters }) => {
+test('Sync-16 | Verify Add and Rename Daily Log Category', { tag: '@regression' }, async ({ page, signInAs, sidebar, orgMasters }) => {
 
     test.setTimeout(180000);
 

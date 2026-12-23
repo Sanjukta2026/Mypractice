@@ -3,6 +3,9 @@ import dotenv from 'dotenv';
 dotenv.config({ path: './config/qa.env' });
 import { defineConfig, devices } from '@playwright/test';
 
+// Specs that change shared data
+const DATA_SPECS = /\.data\.spec\.ts$/;
+
 export default defineConfig({
 
   // Test folder location
@@ -45,6 +48,8 @@ export default defineConfig({
       },
     }],
     ['junit', { outputFile: 'reports/junit.xml' }],
+    // One line per run in reports/history/runs.jsonl: which tests are unstable over many runs (npm run report:flaky)
+    ['./reporters/history-reporter.ts'],
   ],
 
   // Common browser settings
@@ -66,29 +71,21 @@ export default defineConfig({
     navigationTimeout: 45000
   },
 
-  // Cross-browser execution
+  // Cross-browser execution.
+  // The specs named *.data.spec.ts create, change or delete shared data (users, projects, masters). They run in the "-data" project of a browser,
+  // one at a time (npm run test:data), so that the counts and lists the other tests read are not changed under them. All other specs run in parallel.
   projects: [
 
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] }
-    },
+    { name: 'chromium', testIgnore: DATA_SPECS, use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium-data', testMatch: DATA_SPECS, use: { ...devices['Desktop Chrome'] } },
 
     // Microsoft Edge (the installed browser, Chromium based)
-    {
-      name: 'edge',
-      use: { ...devices['Desktop Edge'], channel: 'msedge' }
-    },
+    { name: 'edge', testIgnore: DATA_SPECS, use: { ...devices['Desktop Edge'], channel: 'msedge' } },
+    { name: 'edge-data', testMatch: DATA_SPECS, use: { ...devices['Desktop Edge'], channel: 'msedge' } },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] }
-    },
+    { name: 'firefox', testIgnore: DATA_SPECS, use: { ...devices['Desktop Firefox'] } },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] }
-    }
+    { name: 'webkit', testIgnore: DATA_SPECS, use: { ...devices['Desktop Safari'] } }
 
   ]
 

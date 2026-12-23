@@ -87,16 +87,6 @@
     "Request Clarification",
     "View clarification chat"
   ],
-  "seed": {
-    "submitter": "Admin",
-    "reviewer": "Super Admin",
-    "lineItem": {
-      "category": "Administration",
-      "hours": "1h",
-      "status": "Completed"
-    },
-    "nextDayPlan": "QA automation next day plan"
-  },
   "rejectionReason": "QA automation: rejected to verify the reject flow",
   "clarificationMessage": "QA automation: please confirm what was worked on",
   "clarificationReply": "QA automation reply: worked on the planned tasks"

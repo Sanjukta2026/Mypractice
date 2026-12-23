@@ -5,7 +5,7 @@ import { greetingPattern } from '../../utils/Textutil';
 const data = teamLeadData.dashboard;
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-test('Sync-10 | Verify team dashboard widgets', { tag: '@sanity' }, async ({ page, sidebar, teamDashboard, teamUtilization, signInAs }) => {
+test('Sync-10 | Verify team dashboard widgets', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, teamDashboard, teamUtilization, signInAs }) => {
 
     test.setTimeout(300000);
 

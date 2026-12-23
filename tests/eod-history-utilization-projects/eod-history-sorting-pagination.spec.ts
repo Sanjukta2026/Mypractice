@@ -3,7 +3,7 @@ import { test, expect, navigationData } from '../../fixtures/eod-history-fixture
 
 const employee = navigationData.roles.find(role => role.role === 'Employee')!;
 
-test('Sync-6 | Verify EOD history sorting and pagination', async ({ sidebar, eodHistory, signInAs }) => {
+test('Sync-6 | Verify EOD history sorting and pagination', { tag: '@regression' }, async ({ sidebar, eodHistory, signInAs }) => {
 
     test.setTimeout(120000);
 

@@ -5,7 +5,7 @@ const DATE = /^\d{2}-\d{2}-\d{4}$/;
 const sorted = <T extends { project: string; employeeId: string; from: string }>(rows: T[]) => [...rows].sort((first, second) => `${first.project}|${first.employeeId}|${first.from}`.localeCompare(`${second.project}|${second.employeeId}|${second.from}`));
 const toTime = (text: string) => { const [day, month, year] = text.split('-').map(Number); return new Date(year, month - 1, day).getTime(); };
 
-test('Sync-14 | Verify allocation list and filters', { tag: '@sanity' }, async ({ sidebar, projectsPage, signInAs }) => {
+test('Sync-14 | Verify allocation list and filters', { tag: ['@sanity', '@regression'] }, async ({ sidebar, projectsPage, signInAs }) => {
 
     test.setTimeout(240000);
 

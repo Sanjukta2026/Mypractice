@@ -3,7 +3,7 @@ import { waitForStableText } from '../../utils/Pageutil';
 
 const data = teamLeadData.categories;
 
-test('Sync-10 | Verify create, edit and delete a category', { tag: '@mutating' }, async ({ page, sidebar, teamProjects, signInAs }) => {
+test('Sync-10 | Verify create, edit and delete a category', { tag: '@regression' }, async ({ page, sidebar, teamProjects, signInAs }) => {
 
     test.setTimeout(300000);
 

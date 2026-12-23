@@ -6,7 +6,7 @@ import projectsData from '../../test-data/projectsdata.json';
 const superAdmin = navigationData.roles.find(role => role.role === 'Super Admin')!;
 const { pageQuery, noResultQuery } = navigationData.search;
 
-test('Sync-2 | Verify global search finds pages and projects', { tag: '@sanity' }, async ({ page, sidebar, topBar, signInAs }) => {
+test('Sync-2 | Verify global search finds pages and projects', { tag: ['@sanity', '@regression'] }, async ({ page, sidebar, topBar, signInAs }) => {
 
     // The project searched for exists now: it is read from Projects & Allocation, which the Admin manages
     await signInAs(navigationData.roles.find(role => role.role === 'Admin')!);
