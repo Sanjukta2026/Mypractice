@@ -6,9 +6,14 @@
   "scripts": {
     "test": "playwright test --project=chromium --grep-invert @mutating",
     "test:chromium": "playwright test --project=chromium",
+    "test:edge": "playwright test --project=edge --grep-invert @mutating",
+    "test:cross-browser": "playwright test --project=chromium --project=edge --grep-invert @mutating",
+    "test:mutating:edge": "playwright test --project=edge --grep @mutating --workers=1",
     "test:sanity": "playwright test --grep @sanity --project=chromium",
     "test:headed": "playwright test --project=chromium --headed",
     "report": "playwright show-report",
+    "report:allure": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+    "report:allure:generate": "allure generate allure-results --clean -o allure-report",
     "test:mutating": "playwright test --project=chromium --grep @mutating --workers=1",
     "typecheck": "tsc --noEmit -p ."
   },
@@ -19,6 +24,8 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
     "typescript": "^7.1.2"
   },
   "dependencies": {

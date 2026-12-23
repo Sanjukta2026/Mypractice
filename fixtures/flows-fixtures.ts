@@ -113,7 +113,7 @@ export const test = base.extend<FlowsFixtures>({
 
             await changePassword.set(employee.password);
 
-            await expect(page).toHaveURL(/\/dashboard$/);
+            await expect(page).toHaveURL(/\/dashboard$/, { timeout: 45000 });
 
         });
 

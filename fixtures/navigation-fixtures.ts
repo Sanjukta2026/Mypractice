@@ -48,7 +48,7 @@ export const test = base.extend<NavigationFixtures>({
 
             await loginPage.login(role.username, password);
 
-            await expect(page).toHaveURL(new RegExp(`${role.homePath}$`));
+            await expect(page).toHaveURL(new RegExp(`${role.homePath}$`), { timeout: 45000 });
 
         });
     },

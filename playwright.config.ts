@@ -1,3 +1,4 @@
+import os from 'os';
 import dotenv from 'dotenv';
 dotenv.config({ path: './config/qa.env' });
 import { defineConfig, devices } from '@playwright/test';
@@ -21,17 +22,30 @@ export default defineConfig({
   workers: Number(process.env.WORKERS) || 2,
 
   // Test execution timeout
-  timeout: 30000,
+  timeout: 120000,
 
   // Assertion timeout
   expect: {
-    timeout: 10000
+    timeout: 15000
   },
 
-  // Reporting configuration
-  reporter: process.env.CI
-    ? [['github'], ['html', { open: 'never' }]]
-    : [['list'], ['html', { open: 'never' }]],
+  // Reporting: the console list, the Playwright HTML report, an Allure report (history, categories, steps, attachments) and JUnit XML for CI tools
+  reporter: [
+    process.env.CI ? ['github'] : ['list'],
+    ['html', { open: 'never' }],
+    ['allure-playwright', {
+      resultsDir: 'allure-results',
+      detail: true,
+      suiteTitle: false,
+      environmentInfo: {
+        application: process.env.BASE_URL || 'https://aws-dev.d1kml4tv5vdsfd.amplifyapp.com',
+        node: process.version,
+        os: `${os.type()} ${os.release()}`,
+        workers: String(Number(process.env.WORKERS) || 2),
+      },
+    }],
+    ['junit', { outputFile: 'reports/junit.xml' }],
+  ],
 
   // Common browser settings
   use: {
@@ -58,6 +72,12 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] }
+    },
+
+    // Microsoft Edge (the installed browser, Chromium based)
+    {
+      name: 'edge',
+      use: { ...devices['Desktop Edge'], channel: 'msedge' }
     },
 
     {

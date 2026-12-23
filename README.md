@@ -19,9 +19,24 @@ Optional environment variables: `BASE_URL` (another environment), `WORKERS` (par
 | `npm run test:mutating` | Tests that create, change or delete data, one worker |
 | `npm run test:headed` | Chromium with a visible browser |
 | `npm run typecheck` | Strict TypeScript check of the whole repo |
-| `npm run report` | Opens the last HTML report |
+| `npm run test:edge` | The non-mutating tests on Microsoft Edge |
+| `npm run test:cross-browser` | The non-mutating tests on Chromium and Edge in parallel |
+| `npm run test:mutating:edge` | The mutating tests on Edge, one worker |
+| `npm run report` | Opens the last Playwright HTML report |
+| `npm run report:allure` | Builds and opens the Allure report (needs Java) |
 
 Run `npm run typecheck` before every commit; it has to be clean.
+
+## Reports
+
+Every run writes four reports:
+
+- the console list;
+- `playwright-report/` - the Playwright HTML report with traces, screenshots and videos of failures (`npm run report`);
+- `allure-results/` - raw data for the Allure report, which shows the suites by feature, the steps of each test, the browser, the environment, retries, and the history of earlier runs (`npm run report:allure`);
+- `reports/junit.xml` - JUnit XML for CI tools.
+
+To keep the Allure history between runs, copy `allure-report/history` into `allure-results/history` before generating the new report. Run Chromium and Edge together with `npm run test:cross-browser`; the report shows each test per browser.
 
 ## Structure
 
