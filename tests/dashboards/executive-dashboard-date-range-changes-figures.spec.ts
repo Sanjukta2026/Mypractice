@@ -108,10 +108,10 @@ test('Sync-4 | Verify executive dashboard figures follow the selected date range
         await expect(executiveDashboard.rangeGroup)
             .toContainText(new RegExp(`${dayMonth(firstDay)}( \\d{4})? – ${dayMonthYear(today)}`));
 
-        const custom = await readCurrentRange();
-
+        // The dashboard shows the figures of the range it had before until the answer for the new one arrives: they are read until they follow the chosen range.
         // The custom range is shorter than the last 30 days, so it cannot have more missing EODs
-        expect(custom.missing).toBeLessThanOrEqual(last30Days.missing);
+        await expect.poll(async () => (await readCurrentRange()).missing, { timeout: 45000, message: 'missing EODs of the custom range are not more than those of the last 30 days' })
+            .toBeLessThanOrEqual(last30Days.missing);
 
     });
 

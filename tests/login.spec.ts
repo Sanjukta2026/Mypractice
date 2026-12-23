@@ -1,26 +1,30 @@
+import { test, expect, navigationData } from '../fixtures/navigation-fixtures';
+import flowsData from '../test-data/flowsdata.json';
 
-import { test, expect } from '../fixtures/test-fixtures';
-import users from '../test-data/User.json';
+// Every role opens its own home page after signing in
+for (const role of navigationData.roles) {
 
-for (const user of users) {
+    test(`Verify login for ${role.role}`, { tag: '@sanity' }, async ({ page, signInAs, topBar }) => {
 
-    test(`Verify login for ${user.role}`, async ({ loginPage, page }) => {
+        await signInAs(role);
 
-        const password = process.env.LOGIN_PASSWORD;
+        await expect(page).toHaveURL(new RegExp(`${role.homePath}$`));
 
-        if (!password) {
-            throw new Error('LOGIN_PASSWORD is missing in config/qa.env');
-        }
-
-        // Open application login page
-        await loginPage.navigate();
-
-        // Login using test data
-        await loginPage.login(user.username, password);
-
-        // Verify that login page is no longer displayed
-        await expect(page).not.toHaveURL(/\/login$/);
+        await expect(topBar.pageHeading).toBeVisible();
 
     });
 
 }
+
+// An address that belongs to nobody: a wrong password of a real account would count towards its lockout
+test('Verify login is refused for unknown credentials', async ({ page, loginPage }) => {
+
+    await loginPage.navigate();
+
+    await loginPage.login('nobody.qa@nforceone.com', flowsData.login.wrongPassword);
+
+    await expect(page.getByText(flowsData.login.invalid)).toBeVisible();
+
+    await expect(page).toHaveURL(/\/login$/);
+
+});

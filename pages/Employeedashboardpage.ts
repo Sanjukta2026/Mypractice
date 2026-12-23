@@ -115,6 +115,22 @@ export class EmployeeDashboardPage {
 
     }
 
+    // The newest past working day of the month that has no entry (weekends, holidays and today are not), as yyyy-mm-dd. Null when there is none.
+    // The test employees log this day instead of today: what they leave behind then stays out of the figures of today
+    async latestOpenWorkday(): Promise<string | null> {
+
+        const now = new Date();
+
+        const open = (await this.getCalendarDays())
+            .filter(day => day.status === 'No entry' && day.day < now.getDate())
+            .sort((first, second) => second.day - first.day);
+
+        if (open.length === 0) return null;
+
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(open[0].day).padStart(2, '0')}`;
+
+    }
+
     // The "Submit →" links under Missed Submissions point to /eod/submit?date=2026-12-01
     async getMissedSubmissionDates(): Promise<string[]> {
 
@@ -215,6 +231,7 @@ export class EmployeeDashboardPage {
 function simplifyStatus(label: string): string {
 
     if (label.startsWith('Approved')) return 'Approved';
+    if (label.startsWith('Rejected')) return 'Rejected';
     if (label.startsWith('Submitted')) return 'Pending';
     if (label.startsWith('Holiday')) return 'Holiday';
     if (label === 'Future') return 'Upcoming';

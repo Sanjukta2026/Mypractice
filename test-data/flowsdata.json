@@ -1,0 +1,26 @@
+{
+  "user": {
+    "namePrefix": "QA Flow",
+    "emailName": "qa.flow",
+    "domain": "nforceone.com",
+    "employeeIdPrefix": "99"
+  },
+  "bench": {
+    "hours": "8h",
+    "status": "Completed",
+    "nextDayPlan": "QA automation next day plan"
+  },
+  "rejectionReason": "QA automation: rejected to verify the correction flow",
+  "changePassword": {
+    "path": "/force-change-password",
+    "button": "Set new password",
+    "weak": "weak",
+    "weakMessage": "New password must be at least 8 characters and include uppercase, lowercase, digit, and symbol.",
+    "mismatchMessage": "Passwords do not match."
+  },
+  "login": {
+    "invalid": "Invalid email or password",
+    "wrongPassword": "Wrong!Pass1x",
+    "deactivated": "Your account has been deactivated. Please reach out to your Super Admin."
+  }
+}

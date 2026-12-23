@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { normalizeText } from '../utils/Textutil';
+import { waitForStableText } from '../utils/Pageutil';
 
 // EOD Inbox of the reviewer (clarification threads of the direct reports) and of the employee (clarifications asked by the reviewer)
 export class EodInboxPage {
@@ -35,7 +36,8 @@ export class EodInboxPage {
 
         await expect(this.filterTab('All')).toBeVisible();
 
-        await this.page.waitForTimeout(1500);
+        // The list is drawn after the tabs: it is read once it stopped changing
+        await waitForStableText(this.page.locator('main'));
 
     }
 

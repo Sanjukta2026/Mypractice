@@ -1,7 +1,7 @@
 {
   "name": "playwright_sync",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright + TypeScript end-to-end tests for NForce Sync",
   "main": "index.js",
   "scripts": {
     "test": "playwright test --project=chromium --grep-invert @mutating",

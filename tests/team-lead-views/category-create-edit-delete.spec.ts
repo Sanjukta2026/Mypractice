@@ -1,4 +1,5 @@
 import { test, expect, teamLead, teamLeadData } from '../../fixtures/team-lead-fixtures';
+import { waitForStableText } from '../../utils/Pageutil';
 
 const data = teamLeadData.categories;
 
@@ -78,8 +79,8 @@ test('Sync-10 | Verify create, edit and delete a category', { tag: '@mutating' }
 
             await teamProjects.dialog.getByRole('button', { name: 'Create Category' }).click();
 
-            // Either the dialog stays open with a message, or the category is not added again
-            await page.waitForTimeout(1500);
+            // Either the dialog stays open with a message, or the category is not added again: the page is read once it settled
+            await waitForStableText(page.locator('body'));
 
             if (await teamProjects.dialog.isVisible()) await teamProjects.dialog.getByRole('button', { name: 'Cancel' }).click();
 
@@ -172,7 +173,7 @@ test('Sync-10 | Verify create, edit and delete a category', { tag: '@mutating' }
 
             if (await confirm.isVisible({ timeout: 2000 }).catch(() => false)) await confirm.click();
 
-            await page.waitForTimeout(1000);
+            await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 15000 }).catch(() => { });
 
         }
 

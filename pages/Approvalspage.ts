@@ -289,7 +289,7 @@ export class ApprovalsPage {
 
         const options = (await this.popup.locator('label').allInnerTexts()).map(option => option.trim());
 
-        await this.closePopup();
+        await this.closePopup(name);
 
         await this.settle();
 
@@ -303,7 +303,7 @@ export class ApprovalsPage {
 
         await this.popup.locator('label').filter({ hasText: option }).locator('input').check();
 
-        await this.closePopup();
+        await this.closePopup(name);
 
         await this.settle();
 
@@ -315,7 +315,7 @@ export class ApprovalsPage {
 
         await this.popup.locator('label').filter({ hasText: option }).locator('input').uncheck();
 
-        await this.closePopup();
+        await this.closePopup(name);
 
         await this.settle();
 
@@ -329,11 +329,27 @@ export class ApprovalsPage {
 
     }
 
-    async closePopup() {
+    // The popup closes with Escape, with a click on the button that opened it, or with a click outside it. Which of them the page honours depends on the
+    // page and on the length of the list, so they are tried one after the other until the popup is gone
+    async closePopup(filterName?: string) {
 
-        await this.heading.click({ force: true });
+        let attempt = 0;
 
-        await expect(this.popup).toHaveCount(0);
+        await expect(async () => {
+
+            if (await this.popup.count() > 0) {
+
+                const way = attempt++ % 3;
+
+                if (way === 0) await this.page.keyboard.press('Escape');
+                else if (way === 1 && filterName) await this.filterButton(filterName).click({ force: true });
+                else await this.heading.click({ force: true, position: { x: 1, y: 1 } });
+
+            }
+
+            await expect(this.popup).toHaveCount(0, { timeout: 2000 });
+
+        }).toPass({ timeout: 20000 });
 
     }
 

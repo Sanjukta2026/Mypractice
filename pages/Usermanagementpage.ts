@@ -109,7 +109,7 @@ export class UserManagementPage {
     }
 
     // The form shows in front of the page and is not a dialog, so its fields are found by placeholder
-    async createUser(user: { name: string; email: string; employeeId: string; manager: string }) {
+    async createUser(user: { name: string; email: string; employeeId: string; manager: string }): Promise<{ temporaryPassword: string }> {
 
         const field = (placeholder: string) => this.page.locator('select').filter({ has: this.page.locator('option', { hasText: placeholder }) });
 
@@ -148,6 +148,9 @@ export class UserManagementPage {
         // Two panels show the temporary password of the new user, one after the other, and cover the page until they are closed
         await expect(this.page.getByText('Account created successfully')).toBeVisible();
 
+        // The first panel shows the password of the new user once
+        const temporaryPassword = (await this.page.locator('code').first().innerText()).trim();
+
         await this.page.getByRole('button', { name: 'Done', exact: true }).click();
 
         await expect(this.dialog).toContainText('Share this temporary password');
@@ -156,11 +159,20 @@ export class UserManagementPage {
 
         await expect(this.dialog).toHaveCount(0);
 
+        return { temporaryPassword };
+
     }
 
     async findUser(name: string) {
 
         await this.listFilter.fill(name);
+
+    }
+
+    // The row of a user in the list (after findUser)
+    row(name: string): Locator {
+
+        return this.main.locator('tbody tr').filter({ hasText: name });
 
     }
 
@@ -217,7 +229,7 @@ export class UserManagementPage {
     }
 
     // Generates a temporary password and closes the dialog that shows it
-    async resetPassword(name: string) {
+    async resetPassword(name: string): Promise<{ temporaryPassword: string }> {
 
         await this.chooseAction(name, 'Reset Password');
 
@@ -225,7 +237,14 @@ export class UserManagementPage {
 
         await expect(this.dialog).toContainText('Share this temporary password');
 
+        // The password is the one line of the dialog that is a single word of some length
+        const lines = (await this.dialog.innerText()).split('\n').map(line => line.trim());
+
+        const temporaryPassword = lines.find(line => /^\S{8,}$/.test(line)) ?? '';
+
         await this.dialog.getByRole('button', { name: 'Done' }).click();
+
+        return { temporaryPassword };
 
     }
 

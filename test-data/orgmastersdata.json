@@ -1,0 +1,38 @@
+{
+  "path": "/admin/org-masters",
+  "heading": "Organization Masters",
+  "subtitle": "Manage departments, designations, locations, project types, and Daily Log categories used across the platform.",
+  "tabs": ["Departments", "Designations", "Locations", "Project Types", "Daily Log Categories"],
+  "masters": [
+    { "tab": "Departments", "singular": "Department", "columns": ["DEPARTMENT NAME", "STATUS", "ACTIONS"] },
+    { "tab": "Designations", "singular": "Designation", "columns": ["DESIGNATION NAME", "STATUS", "ACTIONS"] },
+    { "tab": "Locations", "singular": "Location", "columns": ["LOCATION NAME", "STATUS", "ACTIONS"] },
+    { "tab": "Project Types", "singular": "Project Type", "columns": ["PROJECT TYPE NAME", "STATUS", "EMPLOYEES", "ACTIONS"] }
+  ],
+  "statuses": ["Active", "Inactive"],
+  "qaPrefix": "QA Org",
+  "categories": {
+    "tab": "Daily Log Categories",
+    "addButton": "Add category",
+    "columns": ["CATEGORY NAME", "SCOPE", "PRODUCTIVE", "STATUS", "ACTIONS"],
+    "scopeFilters": ["All", "Employee", "Daily Log", "Bench Log"],
+    "scopes": ["Employee", "Daily Log", "Bench Log"],
+    "dialogScopes": { "Employee": "Employee (Submit EOD)", "Daily Log": "Daily Log", "Bench Log": "Bench Log" },
+    "productive": "Productive",
+    "nonProductive": "Non-productive"
+  },
+  "messages": {
+    "added": "{singular} \"{name}\" added",
+    "deactivated": "\"{name}\" deactivated",
+    "activated": "\"{name}\" activated",
+    "deleted": "{singular} \"{name}\" deleted",
+    "categoryAdded": "Category added",
+    "categoryRenamed": "Renamed"
+  },
+  "dialogs": {
+    "deactivateTitle": "Deactivate {singular}",
+    "activateTitle": "Activate {singular}",
+    "deleteTitle": "Delete Permanently",
+    "deleteConfirm": "Delete Permanently"
+  }
+}

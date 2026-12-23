@@ -1,18 +1,25 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { normalizeText } from './Textutil';
 
-// Waits until the text of a block stops changing: the pages fill their cards and tables in after they open
-export async function waitForStableText(locator: Locator, pauseMs = 500) {
+// Waits until what `read` returns is the same twice in a row: the pages fill their cards, tables and suggestion lists in after they open
+export async function waitUntilStable(read: () => Promise<unknown>, pauseMs = 500) {
 
     await expect.poll(async () => {
 
-        const first = normalizeText(await locator.innerText());
+        const first = JSON.stringify(await read());
 
         await new Promise(resolve => setTimeout(resolve, pauseMs));
 
-        return first === normalizeText(await locator.innerText());
+        return first === JSON.stringify(await read());
 
     }, { timeout: 45000 }).toBe(true);
+
+}
+
+// Waits until the text of a block stops changing
+export async function waitForStableText(locator: Locator, pauseMs = 500) {
+
+    await waitUntilStable(async () => normalizeText(await locator.innerText()), pauseMs);
 
 }
 
@@ -73,5 +80,19 @@ export async function gotoWithRetry(page: import('@playwright/test').Page, url: 
         }
 
     }
+
+}
+
+// Drops whoever is signed in without the app's own Sign out: a user who still has to change the password has no account menu to sign out with
+export async function dropSession(page: import('@playwright/test').Page) {
+
+    await page.context().clearCookies();
+
+    await page.goto('/login');
+
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+
+    // A signed-in app moves away from /login before the session is cleared: the form shows on the next visit
+    await gotoWithRetry(page, '/login');
 
 }

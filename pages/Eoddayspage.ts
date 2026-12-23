@@ -1,6 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { normalizeText } from '../utils/Textutil';
 import { parseDateInput } from '../utils/Dateutil';
+import { waitUntilStable } from '../utils/Pageutil';
 
 export type EodDay = {
     date: Date;
@@ -106,6 +107,22 @@ export class EodDaysPage {
         }
 
         return entries;
+
+    }
+
+    // The status of the day as the server has it now. The history keeps what it fetched when it was opened: it is loaded again for every read
+    async freshStatusOf(isoDay: string): Promise<string | undefined> {
+
+        await this.page.reload();
+
+        await this.waitForLoaded();
+
+        // A row shows its plain status first and the one of the reviewer a moment later: the rows are read once their statuses stopped changing
+        await waitUntilStable(async () => (await this.pageEntries()).map(entry => entry.status), 1500);
+
+        const day = (await this.pageEntries()).find(entry => `${entry.date.getFullYear()}-${String(entry.date.getMonth() + 1).padStart(2, '0')}-${String(entry.date.getDate()).padStart(2, '0')}` === isoDay);
+
+        return day?.status;
 
     }
 

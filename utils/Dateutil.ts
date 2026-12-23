@@ -55,3 +55,6 @@ export const parseDateInput = (text: string) => {
     return new Date(year, month - 1, day);
 
 };
+
+// yyyy-mm-dd of the local day, the form the app uses in addresses and date fields
+export const isoDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

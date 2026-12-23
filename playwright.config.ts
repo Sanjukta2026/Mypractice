@@ -29,14 +29,14 @@ export default defineConfig({
   },
 
   // Reporting configuration
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }]
-  ],
+  reporter: process.env.CI
+    ? [['github'], ['html', { open: 'never' }]]
+    : [['list'], ['html', { open: 'never' }]],
 
   // Common browser settings
   use: {
-    baseURL: 'https://aws-dev.d1kml4tv5vdsfd.amplifyapp.com/login',
+    // The application address, without a page: tests open pages by their path
+    baseURL: process.env.BASE_URL || 'https://aws-dev.d1kml4tv5vdsfd.amplifyapp.com',
 
     headless: true,
 
@@ -44,7 +44,12 @@ export default defineConfig({
 
     video: 'retain-on-failure',
 
-    trace: 'retain-on-failure'
+    trace: 'retain-on-failure',
+
+    // A click or a field that cannot be used within this time is a failure, not a reason to wait for the whole test timeout
+    actionTimeout: 15000,
+
+    navigationTimeout: 45000
   },
 
   // Cross-browser execution

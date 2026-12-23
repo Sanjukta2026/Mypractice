@@ -1,6 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { isoDate } from '../utils/Dateutil';
 import { normalizeText, escapeRegExp } from '../utils/Textutil';
-import { waitForStableText } from '../utils/Pageutil';
+import { waitForStableText, waitUntilStable } from '../utils/Pageutil';
 import { UserManagementPage } from './Usermanagementpage';
 
 export type ProjectRow = {
@@ -60,7 +61,7 @@ export type LiveAllocationData = {
 export const personName = (label: string) => label.replace(/ \(NF-.*$/, '');
 
 // 2026-12-21, the value of the date inputs
-export const isoDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+export { isoDate };
 
 // The "Projects & Allocation" page of the Admin: the Projects tab and the Allocation tab
 export class ProjectsAllocationPage {
@@ -551,11 +552,14 @@ export class ProjectsAllocationPage {
         await field.click();
         await field.fill(search);
 
-        await this.page.waitForTimeout(500);
-
-        return this.page.getByText(/^.+ \(NF-[^)]+\)$/).evaluateAll(items =>
+        const read = () => this.page.getByText(/^.+ \(NF-[^)]+\)$/).evaluateAll(items =>
             items.filter(item => !item.closest('table')).map(item => (item as HTMLElement).innerText.trim())
         );
+
+        // The suggestions are fetched while typing: they are read once the list stopped changing
+        await waitUntilStable(read, 300);
+
+        return read();
 
     }
 
@@ -682,8 +686,8 @@ export class ProjectsAllocationPage {
         await this.openNewAllocation();
         await this.fillAllocation({ project, employees: [employee], percent: 10 });
 
-        // The message about the joining date shows as soon as the employee is chosen
-        await this.page.waitForTimeout(800);
+        // The message about the joining date shows once the employee is chosen
+        await waitForStableText(this.dialog);
 
         const refused = await this.dialog.getByText(/cannot be earlier than the employee's joining date/).count() > 0;
 
